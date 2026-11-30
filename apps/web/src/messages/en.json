@@ -86,6 +86,10 @@
       "track": {
         "title": "Track a case",
         "description": "See which agency has your case and what step it is at (sample data)."
+      },
+      "profile": {
+        "title": "My details",
+        "description": "Save your name, address and phone once and we fill in forms for you."
       }
     },
     "trust": {
@@ -133,7 +137,7 @@
       }
     },
     "voiceHint": "Can't type? Press the green button at the bottom right and just speak, in any accent.",
-    "reassurance": "No login · Information from government agencies · No personal data stored on the web",
+    "reassurance": "No login · Information from government agencies · Chats are not stored on the web",
     "servicesLabel": "More services"
   },
   "chat": {
@@ -399,6 +403,7 @@
         "line": "If you use it on LINE, we keep up to the last 6 messages for 24 hours so the conversation can continue. Sensitive values such as ID numbers and phone numbers are removed before saving. We do not store your raw LINE user ID, only a code derived from it. Type “ล้างประวัติ” to delete it at once, or unfriend the account. Messages you send on LINE also stay with LINE under LINE's own privacy policy.",
         "guidance": "When no official page in the index covers a question, the reply may be general guidance from AI. It is labelled, has no source link and can be wrong. Check it with the agency.",
         "reader": "If you tell us your age group, it is remembered in this browser and sent with your questions so the AI can explain things in a way that suits you. Our server does not store or log it. To remove it, clear this site's data in your browser.",
+        "profile": "If you set up My details, we keep your name, date of birth, phone, last 4 digits of your ID, district and address on our server, encrypted, only to fill in forms for you. They are tied to a cookie in this browser (it identifies your details only and does not track you). You can delete them yourself on the My details page. If you clear cookies first, you can no longer open or delete the old details yourself, so delete before clearing.",
         "noPersonal": "Do not include names, phone numbers or home addresses in your messages.",
         "mock": "Reports and case statuses are sample data. Nothing is sent to a real agency."
       }
@@ -412,6 +417,107 @@
     },
     "idLabel": "Number: {id}",
     "askDistrict": "Ask about this district"
+  },
+  "onboard": {
+    "title": "My details",
+    "loading": "Loading…",
+    "loadError": "Could not load your details",
+    "retry": "Try again",
+    "back": "Back",
+    "next": "Next",
+    "progress": "Step {n} of {total}",
+    "intro": {
+      "heading": "Fill in once, use for everything",
+      "body": "Answer 3 things in under 2 minutes. Next time we fill in the forms for you and you only check them before sending.",
+      "topicName": "Name and birthday",
+      "topicContact": "Phone and last 4 digits of your ID",
+      "topicAddress": "Address and district",
+      "start": "Start",
+      "later": "Not now"
+    },
+    "name": {
+      "heading": "Name and birthday",
+      "hint": "As on your ID card",
+      "fullName": "Full name",
+      "birth": "Date of birth",
+      "birthHint": "You can type the Thai Buddhist year (พ.ศ.), for example 2498, or the Christian year",
+      "day": "Day",
+      "month": "Month",
+      "monthPlaceholder": "Choose month",
+      "year": "Year"
+    },
+    "contact": {
+      "heading": "Contact and ID",
+      "phone": "Phone number",
+      "phoneHint": "Used only for your forms",
+      "idLast4": "Last 4 digits of your ID card number",
+      "idHint": "We keep only the last 4 digits, never the full number"
+    },
+    "address": {
+      "heading": "Contact address",
+      "district": "District",
+      "districtPlaceholder": "Choose district",
+      "address": "Address",
+      "addressHint": "House number, street, sub-district"
+    },
+    "review": {
+      "heading": "Check your details",
+      "edit": "Edit",
+      "consent": "I allow my details to be saved so forms can be filled in for me. They are stored encrypted and I can delete them at any time.",
+      "consentNeeded": "Tick the permission box to save",
+      "cookieNote": "Your details are tied to this browser. If you plan to clear cookies, delete your details first.",
+      "save": "Save",
+      "saving": "Saving…",
+      "saveFailed": "Could not save. Please try again."
+    },
+    "rows": {
+      "name": "Name",
+      "birth": "Born",
+      "phone": "Phone",
+      "id": "ID",
+      "district": "District",
+      "address": "Address"
+    },
+    "saved": {
+      "heading": "Saved",
+      "body": "Next time we will fill this into forms for you, and you check it before every send.",
+      "home": "Back to home",
+      "manage": "View, edit or delete my details"
+    },
+    "manage": {
+      "heading": "My details",
+      "body": "Used only to fill in your forms. Stored encrypted.",
+      "edit": "Edit details",
+      "delete": "Delete all my details",
+      "consentedAt": "Permission given on {date}",
+      "home": "Back to home"
+    },
+    "confirmDelete": {
+      "heading": "Delete your details?",
+      "body": "This cannot be undone. You will fill in forms yourself next time.",
+      "confirm": "Delete",
+      "cancel": "Keep",
+      "failed": "Could not delete. Please try again."
+    },
+    "deleted": {
+      "heading": "Details deleted",
+      "body": "Your details have been removed from our system.",
+      "again": "Set up again",
+      "home": "Back to home"
+    },
+    "unavailable": {
+      "heading": "Saving is not available right now",
+      "body": "The storage is not ready. You can still fill in forms yourself as usual.",
+      "home": "Back to home"
+    },
+    "errors": {
+      "summary": "Please fix the fields with a warning message",
+      "required": "Please fill in this field",
+      "birth_invalid": "This date of birth is not valid. Check the day, month and year",
+      "birth_future": "Date of birth cannot be after today",
+      "phone_invalid": "Enter 9 or 10 digits, for example 0812345678",
+      "id_invalid": "Enter the last 4 digits of the ID card"
+    }
   },
   "notice": {
     "title": "Before you start",

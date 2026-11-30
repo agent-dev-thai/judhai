@@ -194,3 +194,10 @@ html[data-text-size="large"] {
   --spacing: 0.2rem;
   --radius: 0.5rem;
 }
+
+/* Extra large step (second press of the Aa button). Same idea at 150%: spacing and radius divided by 1.5. */
+html[data-text-size="large"][data-text-scale="xl"] {
+  font-size: 150%;
+  --spacing: 0.1667rem;
+  --radius: 0.4167rem;
+}

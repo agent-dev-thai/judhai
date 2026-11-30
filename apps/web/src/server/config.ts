@@ -96,6 +96,8 @@ export function config() {
     /** HMAC key for spoken lines, so /api/voice/speak only speaks text this server wrote. */
     // Trimmed: a pasted value often ends in a newline, and whitespace alone is not a secret.
     voiceSigningSecret: (env.VOICE_SIGNING_SECRET ?? "").trim(),
+    /** AES-256 key (base64, 32 bytes) for saved profiles. Empty = the profile routes answer 503. `openssl rand -base64 32` */
+    profileEncKey: (env.PROFILE_ENC_KEY ?? "").trim(),
     /** LINE Official Account chat front door. */
     line: {
       channelSecret: (env.LINE_CHANNEL_SECRET ?? "").trim(),

@@ -170,3 +170,14 @@ create table if not exists line_events (
   event_id text primary key,
   created_at timestamptz not null default now()
 );
+
+-- Saved profile used to prefill forms. One row per owner (HMAC of a random cookie token on the web, or of the LINE user id).
+-- fields_enc is AES-256-GCM (iv | tag | ciphertext) of the profile JSON, keyed by PROFILE_ENC_KEY; nothing readable is stored.
+-- Hackathon scope: consent is a recorded checkbox only. PDPA review (retention, DSAR, DPO) is still to do.
+create table if not exists profiles (
+  owner_key text primary key,
+  fields_enc bytea not null,
+  consented_at timestamptz not null,
+  consent_version text not null,
+  updated_at timestamptz not null default now()
+);

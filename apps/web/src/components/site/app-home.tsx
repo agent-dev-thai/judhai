@@ -1,6 +1,6 @@
 "use client";
 
-import { MapPinIcon, SearchCheckIcon } from "lucide-react";
+import { MapPinIcon, SearchCheckIcon, UserRoundIcon } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
@@ -32,6 +32,7 @@ const TOPICS = [
 const SERVICES = [
   { key: "report", icon: MapPinIcon, href: "/ask?start=report" },
   { key: "track", icon: SearchCheckIcon, href: "/ask?start=status" },
+  { key: "profile", icon: UserRoundIcon, href: "/onboard" },
 ] as const;
 
 /**
@@ -117,7 +118,7 @@ export function AppHome({
                 <span className="flex flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-2 text-[1.0625rem] leading-[1.35] font-semibold">
                     {t(`tiles.${key}.title`)}
-                    <Badge variant="secondary">{t("tiles.bangkokOnly")}</Badge>
+                    {key === "profile" ? null : <Badge variant="secondary">{t("tiles.bangkokOnly")}</Badge>}
                   </span>
                   <span className="text-[0.875rem] leading-[1.4] text-muted-foreground">
                     {t(`tiles.${key}.description`)}
