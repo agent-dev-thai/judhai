@@ -18,6 +18,7 @@ const ITEMS = [
   "reader",
   "line",
   "guidance",
+  "profile",
   "noPersonal",
   "mock",
 ] as const;
