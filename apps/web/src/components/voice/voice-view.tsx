@@ -183,8 +183,8 @@ export function VoiceView({ state, earlier, level, speed, answerBlocks = [], dis
             href="/"
             className="font-heading flex h-11 items-center gap-2.5 rounded-md text-[1.3125rem] font-bold text-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring max-lg:hidden lg:-order-1"
           >
-            <BrandMark className="size-[34px] shrink-0" />
-            BKK AIO
+            <BrandMark className="h-[34px] w-auto shrink-0" />
+            จัดให้
           </Link>
         </div>
         <h1 className="font-heading absolute inset-x-0 top-0 text-center text-[1.0625rem] leading-19 font-bold text-muted-foreground max-lg:sr-only">

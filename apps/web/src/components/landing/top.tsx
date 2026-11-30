@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
+import { BrandMark } from "@/components/site/icons";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 import { HeroSkyline } from "./art";
@@ -73,12 +74,8 @@ export function Nav() {
   return (
     <header className="relative mx-auto flex max-w-[80.5rem] items-center justify-between gap-3 px-6 py-[1.125rem] max-sm:px-4">
       <Link href="/" className="flex items-center gap-2.5 text-foreground">
-        <svg width="36" height="36" viewBox="0 0 40 40" role="img" aria-label={t("nav.logo")}>
-          <circle cx="20" cy="20" r="19" fill="#0B6B4B" />
-          <circle cx="20" cy="20" r="16" fill="none" stroke="#C9A24A" strokeWidth="1.2" />
-          <path d="M11 22 L20 12 L29 22 M13.5 22 V28 H26.5 V22 M17.5 28 V24 H22.5 V28" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
-        </svg>
-        <span className="font-heading text-[1.375rem] font-bold">BKK AIO</span>
+        <BrandMark width={27} height={36} role="img" aria-hidden={undefined} aria-label={t("nav.logo")} />
+        <span className="font-heading text-[1.375rem] font-bold">จัดให้</span>
       </Link>
       <div className="flex gap-2">
         <a

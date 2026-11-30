@@ -25,7 +25,7 @@ describe("Header", () => {
   });
   it("does not tag the product name with a Thai language", () => {
     renderWithIntl(<Header />, "en");
-    const brand = screen.getByRole("link", { name: /BKK AIO/ });
+    const brand = screen.getByRole("link", { name: /จัดให้/ });
     expect(brand).not.toHaveAttribute("lang");
     expect(brand).toHaveAttribute("href", "/en");
   });

@@ -119,26 +119,25 @@ export const PinIcon = (p: IconProps) => (
   </Svg>
 );
 
-/** The brand mark: green disc, thin gold ring, white house. */
+/** The จัดให้ mark: a tick in three stacked layers (green, dark green, pale green) with a stem. Also `public/logo.svg`. */
 export function BrandMark(p: SVGProps<SVGSVGElement>) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" {...p}>
-      <circle cx="20" cy="20" r="19" fill="#0B6B4B" />
-      <circle
-        cx="20"
-        cy="20"
-        r="16"
-        fill="none"
-        stroke="#C9A24A"
-        strokeWidth="1.2"
+    <svg viewBox="546 88 290 392" aria-hidden="true" {...p}>
+      <path
+        d="M668 287 L827 128 L827 94 L668 253 L629.5 214.5 L612.5 231.5 Z"
+        fill="#0a7a55"
       />
       <path
-        d="M11 22 L20 12 L29 22 M13.5 22 V28 H26.5 V22 M17.5 28 V24 H22.5 V28"
+        d="M668 353 L827 194 L827 160 L668 319 L600.5 251.5 L583.5 268.5 Z"
+        fill="#12261d"
+      />
+      <path d="M681.5 371.5 L827 226 L827 260 L698.5 388.5 Z" fill="#bfe6d5" />
+      <path
+        d="M562 296 L646 380 Q665 399 665 426 L665 474"
         fill="none"
-        stroke="#FFFFFF"
-        strokeWidth="1.8"
+        stroke="#0a7a55"
+        strokeWidth="24"
         strokeLinejoin="round"
-        strokeLinecap="round"
       />
     </svg>
   );

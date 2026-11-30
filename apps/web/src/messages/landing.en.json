@@ -8,7 +8,7 @@
   "d2": "We never ask for passwords or bank account numbers in chat"
  },
  "nav": {
-  "logo": "BKK AIO logo",
+  "logo": "จัดให้ logo",
   "lang": "Thai | EN",
   "menu": "Menu",
   "menuLabel": "Main menu",
@@ -45,7 +45,7 @@
   ]
  },
  "stmt": {
-  "a": "BKK AIO uses AI to find easy-to-understand answers from ",
+  "a": "จัดให้ uses AI to find easy-to-understand answers from ",
   "l1": "official government sources",
   "b": " only. Free, no ads, and it ",
   "l2": "protects your privacy",
@@ -53,7 +53,7 @@
  },
  "per": {
   "h": "One question,\nanswered for everyone",
-  "p": "Pick a person to see how BKK AIO answers the question “I lost my ID card”.",
+  "p": "Pick a person to see how จัดให้ answers the question “I lost my ID card”.",
   "tabs": [
    {
     "label": "Teen",
@@ -102,7 +102,7 @@
  },
  "agencies": {
   "h": "Every agency,\nin one place",
-  "p": "No more opening many websites. BKK AIO gathers information from district offices and related government agencies in one place.",
+  "p": "No more opening many websites. จัดให้ gathers information from district offices and related government agencies in one place.",
   "link": "See how it works",
   "unit": "district offices",
   "districts": [
@@ -338,7 +338,7 @@
   ]
  },
  "line": {
-  "title": "Chat with BKK AIO on LINE",
+  "title": "Chat with จัดให้ on LINE",
   "sub": "No extra app to install. Add the friend and start typing.",
   "items": [
    "Government answers with sources",
@@ -347,7 +347,7 @@
   ],
   "add": "Add as a LINE friend",
   "scan": "Scan with your phone",
-  "qrAlt": "QR code to add BKK AIO as a LINE friend"
+  "qrAlt": "QR code to add จัดให้ as a LINE friend"
  },
  "footer": {
   "nav": [
