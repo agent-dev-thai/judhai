@@ -1,0 +1,33 @@
+# Web app: Next.js standalone output (apps/web/next.config.ts sets `output: "standalone"`).
+# Built from the repo root: docker build -f infra/Dockerfile.web .
+ARG NODE_VERSION=24.15.0
+
+FROM node:${NODE_VERSION}-alpine AS base
+ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
+# pnpm version comes from "packageManager" in apps/web/package.json.
+RUN corepack enable
+WORKDIR /app
+
+# 1. Dependencies only, so this layer is cached until the lockfile changes.
+FROM base AS deps
+COPY apps/web/package.json apps/web/pnpm-lock.yaml apps/web/pnpm-workspace.yaml ./
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store pnpm install --frozen-lockfile
+
+# 2. Build. NEXT_PUBLIC_* values are inlined into the client bundle at build time.
+FROM base AS build
+ARG NEXT_PUBLIC_API_URL=http://localhost:8000
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+COPY --from=deps /app/node_modules ./node_modules
+COPY apps/web/ ./
+RUN pnpm build
+
+# 3. Runtime: the standalone server, static assets and public files only.
+FROM node:${NODE_VERSION}-alpine AS runtime
+ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
+WORKDIR /app
+COPY --from=build --chown=node:node /app/.next/standalone ./
+COPY --from=build --chown=node:node /app/.next/static ./.next/static
+COPY --from=build --chown=node:node /app/public ./public
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

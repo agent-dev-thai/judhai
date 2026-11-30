@@ -1,0 +1,514 @@
+{
+  "meta": {
+    "title": "BKK AIO",
+    "description": "Ask about Thai government services with answers from official websites and their sources, or clearly labelled general guidance, and report problems in Bangkok, in one box. A demo project."
+  },
+  "common": {
+    "productName": "BKK AIO",
+    "disclaimer": "This is a demo project. It is not an official service of any government agency.",
+    "mockTag": "MOCK · sample data",
+    "unverified": "Unverified",
+    "opensInNewTab": "(opens in a new tab)",
+    "retry": "Retry",
+    "close": "Close"
+  },
+  "header": {
+    "home": "Home",
+    "ask": "Ask",
+    "navLabel": "Main",
+    "menu": "Menu",
+    "menuCurrent": "(current page: {page})",
+    "sources": "Sources",
+    "howItWorks": "How it works",
+    "demoMode": "Demo mode (offline)",
+    "language": "Language",
+    "locales": {
+      "th": "ไทย",
+      "en": "EN"
+    },
+    "privacy": "Privacy",
+    "skipToContent": "Skip to main content",
+    "demoStatus": "Demo, not a government service",
+    "newChat": "New chat",
+    "textSize": "Text size",
+    "more": "More options",
+    "share": "Share",
+    "shareTitle": "BKK AIO",
+    "linkCopied": "Link copied",
+    "line": "Use it on LINE"
+  },
+  "footer": {
+    "lastCrawl": "Websites last crawled on <date></date>",
+    "lastCrawlError": "Could not load the date of the last crawl"
+  },
+  "home": {
+    "title": "Hello",
+    "subtitle": "What government matter can I help with today?",
+    "askLabel": "Your question or problem",
+    "askPlaceholder": "Ask anything",
+    "chips": { "id": "I lost my ID card", "elderly": "Check older-person allowance", "car": "Renew car tax" },
+    "askPlaceholderLong": "Ask anything about government services",
+    "attach": "Attach a photo or document",
+    "dictate": "Speak to type",
+    "titleLg": "Hello, what can I help with?",
+    "subtitleLg": "Ask about government services by typing or speaking. Every answer names its government source.",
+    "reassuranceLg": "Government sources only · No login · No chat history kept on the web · Talk to BMA staff: call 1555",
+    "line": {
+      "title": "Also on LINE",
+      "description": "Ask, report a problem and track a case in a LINE chat, no website needed.",
+      "cta": "Add friend"
+    },
+    "send": "Send",
+    "examplesLabel": "Example questions",
+    "examples": {
+      "national": "I lost my ID card, what do I do?",
+      "bangkok": "Check elderly allowance",
+      "report": "A lamp post at the entrance to my soi is leaning, its wires hang low, and the footpath beside it has sunk",
+      "status": "What is happening with the problem I reported?"
+    },
+    "coverage": {
+      "title": "{domains, number} official websites in one place",
+      "pages": "Searchable now: {sites, number} sites, {pages, number} pages",
+      "link": "See all sources",
+      "error": "Could not load the website counts"
+    },
+    "tiles": {
+      "label": "Start anywhere",
+      "bangkokOnly": "Bangkok",
+      "ask": {
+        "title": "Ask about services",
+        "description": "Documents, steps and where to go for government services."
+      },
+      "report": {
+        "title": "Report a problem",
+        "description": "Describe it once. It is split by the agency responsible. Submission is simulated: nothing reaches a real agency."
+      },
+      "track": {
+        "title": "Track a case",
+        "description": "See which agency has your case and what step it is at (sample data)."
+      }
+    },
+    "trust": {
+      "label": "Why you can trust it",
+      "official": {
+        "title": "Official answers show their source",
+        "body": "An answer that uses an official page links to it and shows the date of the information. When no page covers the question, the reply is labelled general guidance from AI and has no source."
+      },
+      "noStorage": {
+        "title": "On the web, we do not keep your messages",
+        "body": "No accounts and no tracking cookies. Our server does not store messages or write them to logs. Your chat stays in this browser tab (on LINE, a short history is kept for 24 hours; see Privacy). To answer, your message is sent to an AI service."
+      },
+      "notOfficial": {
+        "title": "Not an official service",
+        "body": "This is a demo project. Reports and case statuses are sample data."
+      },
+      "howItWorksLink": "See how it works",
+      "privacyLink": "Read about privacy"
+    },
+    "topicsLabel": "Common topics",
+    "topics": {
+      "id": {
+        "title": "ID card",
+        "hint": "Lost · expired",
+        "question": "I lost my ID card. What do I do?"
+      },
+      "elderly": {
+        "title": "Older people",
+        "hint": "Allowance · rights",
+        "question": "How much is the older-person allowance and how do I register?"
+      },
+      "house": {
+        "title": "House registration",
+        "hint": "Move in · move out",
+        "question": "What documents do I need to move into Bangkok?"
+      },
+      "city": {
+        "title": "In the city",
+        "question": "Report a street light out in front of my house"
+      },
+      "tax": {
+        "title": "Tax",
+        "hint": "File · deductions",
+        "question": "How do I file personal income tax?"
+      }
+    },
+    "voiceHint": "Can't type? Press the green button at the bottom right and just speak, in any accent.",
+    "reassurance": "No login · Information from government agencies · No personal data stored on the web",
+    "servicesLabel": "More services"
+  },
+  "chat": {
+    "title": "Ask and report",
+    "greetingTitle": "Hello. What do you need?",
+    "greetingBody": "Ask about a government service, report a problem in Bangkok, or check on a case you reported.",
+    "inputLabel": "Message",
+    "placeholder": "Ask anything",
+    "placeholderWide": "Ask anything about government services",
+    "send": "Send",
+    "stop": "Stop",
+    "clear": "Clear chat",
+    "storageNote": "This chat is kept in this tab only. Closing the tab removes it.",
+    "starters": {
+      "report": {
+        "title": "Report a problem",
+        "body": "Describe the problem and say which district it is in. It is split by the agency responsible. This report is simulated and is not sent to a real agency.",
+        "placeholder": "Describe the problem and the district"
+      },
+      "status": {
+        "title": "Track a case",
+        "body": "Give the case number you received, or ask about the latest report in this chat. The status shown is sample data, not a real agency status.",
+        "placeholder": "Give a case number, or ask where your case is"
+      }
+    },
+    "messagesLabel": "Conversation messages",
+    "scrollToEnd": "Scroll to the latest message",
+    "contextWindow": "Answers use only the last {count} messages, from here down. Earlier messages are kept for you to read.",
+    "waiting": {
+      "default": "Thinking…",
+      "ask": "Searching official websites…",
+      "plan": "Planning and searching each step…",
+      "report": "Splitting your report and finding the responsible agencies…",
+      "status": "Checking the status…",
+      "unclear": "Thinking…",
+      "help": "Thinking…",
+      "document": "Reading the document…"
+    },
+    "errorBody": "We could not answer just now. Please try again.",
+    "retry": "Retry",
+    "ageAsk": {
+      "question": "One question before I answer: which age group are you in? It helps me explain things in a way that suits you. (Asked once.)",
+      "options": {
+        "under_20": "Under 20",
+        "20_39": "20–39",
+        "40_59": "40–59",
+        "60_plus": "60 or over",
+        "skip": "Prefer not to say"
+      }
+    },
+    "intentQuestion": "What would you like to do?",
+    "intentOptions": {
+      "ask": "Ask about a service",
+      "report": "Report a problem",
+      "status": "Track a case"
+    },
+    "you": "You",
+    "assistant": "Assistant",
+    "storageUnavailable": "This tab can't save the chat. Reloading the page will lose it.",
+    "errorRateLimited": "Too many questions in a short time. Wait a moment, then try again.",
+    "errorInvalid": "This message can't be sent. Edit it and send it again.",
+    "errorOffline": "You're offline. Check your connection, then try again.",
+    "draftKept": "Your message is still in the box.",
+    "clearConfirm": {
+      "title": "Clear this chat?",
+      "body": "Every message in this chat is removed from this tab. This can't be undone.",
+      "confirm": "Clear chat",
+      "cancel": "Cancel"
+    },
+    "cleared": "Chat cleared. You can start a new one.",
+    "followUpPlaceholder": "Ask a follow-up",
+    "attach": "Attach a photo or document",
+    "dictate": "Dictate",
+    "dictateStop": "Stop listening",
+    "dictating": "Listening",
+    "dictateHint": "Dictation works in Thai when voice is turned on",
+    "attachHint": "Attaching photos or documents is not available yet",
+    "photoQuestion": "What is this document, and what do I need to do?",
+    "photoPlaceholder": "Ask about this document",
+    "photoAttached": "Attached document photo",
+    "photoRemove": "Remove photo",
+    "photoError": "This photo could not be opened. Try a JPEG or PNG.",
+    "photoSent": "The document photo you sent",
+    "footerShort": "AI can make mistakes. Check with the agency before you act.",
+    "footerEnter": "Press Enter to send · AI can make mistakes. Check with the agency before you act.",
+    "listenAnswer": "Listen to this answer",
+    "stopListening": "Stop reading",
+    "viaVoice": "Asked by voice",
+    "derived": {
+      "callDistrict": "Call the district office",
+      "askOther": "Ask something else",
+      "askOtherText": "I want to ask something else",
+      "understood": "Understood your question",
+      "locationNearby": "near me"
+    }
+  },
+  "answer": {
+    "asOf": "Information as of <date></date>",
+    "stale": "May be out of date",
+    "sourceRetrieved": "Retrieved <date></date>",
+    "translated": "Translated from Thai official sources. The Thai original is authoritative.",
+    "notFound": "No information found",
+    "notFoundBody": "The index has no page that answers this question yet.",
+    "notFoundSourcesLink": "See which websites are indexed",
+    "notFoundDistrictLink": "See the district office page",
+    "sources": "{count, plural, one {Used # source} other {Used # sources}}",
+    "relatedTitle": "Closest pages in the index (may not answer your question)",
+    "newTab": "(opens in a new tab)",
+    "generalTitle": "General guidance from AI",
+    "generalNote": "No official page confirms this yet",
+    "generalBody": "Check with the agency before you act.",
+    "incomplete": "This answer is incomplete",
+    "incompleteBody": "It stopped before it was finished, so some of it may be missing.",
+    "incompleteRetry": "Try again"
+  },
+  "clarify": {
+    "districtSelect": "Choose a district",
+    "districtPlaceholder": "Search districts",
+    "districtEmpty": "No district matches your search",
+    "districtError": "Could not load the list of districts",
+    "districtLoading": "Loading districts…"
+  },
+  "report": {
+    "title": "Your report, split by responsible agency",
+    "draft": "Draft",
+    "submitted": "Submitted (mock)",
+    "district": "District",
+    "eta": "{days, plural, one {About # day} other {About # days}}",
+    "etaUnknown": "Timeframe not known",
+    "channel": "Channel: {channel}",
+    "defaultRoute": "Responsible agency not known yet",
+    "unverifiedRule": "Unverified rule",
+    "ruleSource": "See the source for this rule",
+    "submit": "Submit (mock)",
+    "submitting": "Submitting…",
+    "submitError": "Could not submit. Please try again.",
+    "edit": "Edit",
+    "doneEditing": "Done",
+    "removeCase": "Remove “{issue}”",
+    "reportId": "Report number",
+    "caseId": "Case number",
+    "view": "View report",
+    "summaryDraft": "This report is split into {count, plural, one {# case} other {# cases}}, one for each responsible agency. Each case gets its own number when submitted.",
+    "notSentDraft": "Submitting is simulated. Nothing is sent to a real agency.",
+    "editHint": "You can remove a case you do not need, and restore it until you submit.",
+    "removedCase": "Removed “{issue}”",
+    "restoreCase": "Restore “{issue}”",
+    "restoredCase": "Restored “{issue}”",
+    "removedNote": "Removed: this case will not be submitted",
+    "submittedTitle": "Submitted (simulated)",
+    "submittedNotSent": "This was a simulation. No agency has received this report, and nothing was sent anywhere.",
+    "submittedSummary": "{count, plural, one {# case} other {# cases}}, one per agency. Use the numbers below to see each case's sample status.",
+    "copyReportId": "Copy report number {id}",
+    "copyCaseId": "Copy case number {id}",
+    "copied": "Copied",
+    "copyFailed": "Could not copy. Select the number and copy it yourself.",
+    "restore": "Restore"
+  },
+  "caseStatus": {
+    "status": {
+      "received": "Received",
+      "forwarded": "Forwarded",
+      "in_progress": "In progress",
+      "needs_info": "More information needed",
+      "done": "Done"
+    },
+    "overdue": "Overdue",
+    "expectedDone": "Expected to finish <date></date>",
+    "timeline": "Timeline",
+    "view": "View case",
+    "viewReport": "View report"
+  },
+  "pages": {
+    "report": {
+      "title": "Report",
+      "notFoundTitle": "No report found with this number",
+      "notFoundBody": "There is no report with the number {id}. Check the number, or open a sample report below. All reports are sample data.",
+      "samples": "Sample reports",
+      "createdAt": "Reported on <date></date>",
+      "draftNote": "This draft has not been submitted yet, so there is nothing to track. A draft can only be submitted from the chat that made it, or you can report a new problem in the chat.",
+      "trackInChat": "Track this in the chat",
+      "reportInChat": "Report a new problem in the chat",
+      "statusInChat": "Track a case in the chat",
+      "viewDistrict": "View {office}"
+    },
+    "case": {
+      "title": "Case status",
+      "notFoundTitle": "No case found with this number",
+      "notFoundBody": "There is no case with the number {id}, or it belongs to a draft that has not been submitted. Check the number, or open a sample case below. All cases are sample data.",
+      "samples": "Sample cases",
+      "trackInChat": "Track this in the chat"
+    },
+    "district": {
+      "title": "District office",
+      "notFoundTitle": "District not found",
+      "notFoundBody": "There is no Bangkok district called “{slug}”. Try asking in the chat instead.",
+      "intro": "{office} is the Bangkok Metropolitan Administration office for the {district} district.",
+      "contactTitle": "Contacting the office",
+      "contactBody": "This demo does not have a checked address, phone number or opening hours for this office yet. Check with the office before you go.",
+      "address": "Address",
+      "phone": "Phone",
+      "hours": "Opening hours",
+      "map": "Search on Google Maps",
+      "routesTitle": "Problems you can report in this district",
+      "routesBody": "In this demo each type of problem goes to an agency by the sample rules below. They have not been checked with the agencies.",
+      "samplesTitle": "Sample reports in this district",
+      "reportHere": "Report a problem in this district"
+    },
+    "sources": {
+      "title": "Sources",
+      "intro": "Every website verified as belonging to a government agency. Answers can cite only sites on this list. The page count is what has been collected and is searchable now.",
+      "search": "Search by agency or domain",
+      "colSite": "Website",
+      "colScope": "Scope",
+      "colPages": "Pages indexed",
+      "colTrust": "Why it is trusted",
+      "scopeBangkok": "Bangkok",
+      "scopeNational": "National",
+      "trustSuffix": ".go.th domain (reserved for government agencies)",
+      "trustEvidence": "Evidence on a .go.th website",
+      "trustPending": "Evidence pending",
+      "flagged": "Not used: unusual content found",
+      "showing": "Showing {shown, number} of {total, number} websites",
+      "more": "Show more",
+      "empty": "No website matches your search",
+      "error": "Could not load the list. Please try again.",
+      "newTab": "(opens in a new tab)",
+      "staleWarning": "The search failed. The list below is from before.",
+      "moreError": "Could not load more websites",
+      "results": "Found {total, plural, =0 {no websites} one {# website} other {# websites}}",
+      "tableLabel": "Table of government websites"
+    },
+    "howItWorks": {
+      "title": "How it works",
+      "sources": {
+        "title": "Where answers come from",
+        "body": "An answer that uses official pages links to each page it used. When no page in the index covers the question, the service says so and may add general guidance from AI. That guidance is labelled and has no source."
+      },
+      "asOf": {
+        "title": "What “Information as of” means",
+        "body": "It is the date the oldest source page in that answer was collected."
+      },
+      "mock": {
+        "title": "What is sample data",
+        "body": "Submitting a report, case numbers, timeframes and case statuses are all sample data."
+      },
+      "limits": {
+        "title": "What the service will not do",
+        "body": "It gives no legal advice and does not answer political questions. General guidance from AI can be wrong, so check it with the agency."
+      }
+    },
+    "privacy": {
+      "title": "Privacy",
+      "items": {
+        "noAccounts": "No accounts, no tracking cookies and no analytics.",
+        "aiService": "To write an answer, your message and the last few messages of the chat are sent to an AI service. Do not send anything you would not want an outside service to receive.",
+        "photo": "If you attach a photo of a document, your browser shrinks it and sends it once, with your question, to the AI service to read it. ID and account numbers it reads are hidden in the answer. Our server does not store or log the photo or what was read from it, and the photo stays in this tab only: it is not saved with the chat. If you can, cover ID numbers before you take the photo.",
+        "voice": "In voice mode, your voice goes to OpenAI or Paxa Labs (whichever the service is set to use) to be turned into text, and answers are read aloud by Paxa Labs or OpenAI from our answer text. Our server does not store or log your voice or the words heard. The voice reading answers is an AI voice.",
+        "map": "The map loads its tiles from OpenStreetMap. That service sees your IP address and the map area you view, but not your GPS position. If you share your location, your browser uses it on your device only to sort places. It is never sent to our server or stored.",
+        "noStorage": "On the web, our server does not store your messages. It does not write them to a database or to logs.",
+        "logs": "The server logs a chat id, the type of request, the language, how long it took and the type of any error. It never logs message text.",
+        "browser": "On the web, the conversation stays in your browser only and is gone when you close the tab.",
+        "line": "If you use it on LINE, we keep up to the last 6 messages for 24 hours so the conversation can continue. Sensitive values such as ID numbers and phone numbers are removed before saving. We do not store your raw LINE user ID, only a code derived from it. Type “ล้างประวัติ” to delete it at once, or unfriend the account. Messages you send on LINE also stay with LINE under LINE's own privacy policy.",
+        "guidance": "When no official page in the index covers a question, the reply may be general guidance from AI. It is labelled, has no source link and can be wrong. Check it with the agency.",
+        "reader": "If you tell us your age group, it is remembered in this browser and sent with your questions so the AI can explain things in a way that suits you. Our server does not store or log it. To remove it, clear this site's data in your browser.",
+        "noPersonal": "Do not include names, phone numbers or home addresses in your messages.",
+        "mock": "Reports and case statuses are sample data. Nothing is sent to a real agency."
+      }
+    },
+    "notFound": {
+      "title": "Page not found",
+      "body": "The page may have moved, or the address may be mistyped. Ask a question or browse the sources instead.",
+      "home": "Back to home",
+      "ask": "Ask a question",
+      "sources": "See sources"
+    },
+    "idLabel": "Number: {id}",
+    "askDistrict": "Ask about this district"
+  },
+  "notice": {
+    "title": "Before you start",
+    "intro": "A few things to know about this service",
+    "sources": "Answers that use official government pages link to them. When no page covers a question, the reply is labelled general guidance from AI and has no source. Check it with the agency.",
+    "chat": "On the web, your chat is kept in this browser tab only. Our server does not store messages. To answer, your message and recent turns are sent to an AI service.",
+    "voice": "In voice mode, your voice goes to OpenAI or Paxa Labs (whichever the service is set to use) to be turned into text, and answers are read by an AI voice from Paxa Labs or OpenAI. We do not store or log your voice or the words heard.",
+    "map": "The map uses tiles from OpenStreetMap, which sees your IP address and the area you view. Your position stays on your device and is never sent to us.",
+    "demo": "This is a demo, not an official government service. Reports and case statuses are sample data.",
+    "privacy": "Privacy",
+    "ok": "OK"
+  },
+  "voice": {
+    "title": "Talk by voice",
+    "entry": "Talk by voice",
+    "loading": "Getting voice mode ready…",
+    "aiVoice": "The voice reading answers is an AI voice",
+    "intro": {
+      "title": "Talk by voice",
+      "body": "Ask about government services by speaking, and hear the answer read aloud, with large text.",
+      "listen": "Your voice goes to OpenAI or Paxa Labs (whichever the service is set to use) to be turned into text.",
+      "read": "Answers are read aloud by Paxa Labs or OpenAI from our answer text.",
+      "store": "We don't store or log your voice or the words heard. Questions and answers stay in this tab, like the typed chat.",
+      "aiVoice": "The voice reading answers is an AI voice, not a staff member.",
+      "start": "Start"
+    },
+    "status": {
+      "connecting": "Connecting…",
+      "idle": "Tap and speak",
+      "listening": "Listening… speak now",
+      "heard": "About to send this question. If it is wrong, tap Say it again",
+      "thinking": "Searching…",
+      "filler": "Looking it up…",
+      "speaking": "Answering · tap the ball to interrupt",
+      "speakingWide": "Answering · click the ball to interrupt",
+      "noSpeech": "I didn't hear anything. Tap and try again.",
+      "nothingToSay": "This answer has nothing to read aloud. Read it below.",
+      "confirm": "Tap Send to send the report, or Not yet",
+      "sending": "Sending the report…",
+      "sent": "Report sent (simulated)"
+    },
+    "mic": {
+      "start": "Start speaking",
+      "stop": "Stop listening",
+      "cancel": "Cancel connecting",
+      "interrupt": "Interrupt"
+    },
+    "meter": "Microphone level",
+    "countdown": "Sending the question shortly",
+    "you": "You asked",
+    "assistant": "Assistant",
+    "earlier": "Earlier",
+    "redo": "Say it again",
+    "replay": "Hear again",
+    "slower": "Slower",
+    "faster": "Faster",
+    "speedLabel": "Voice speed",
+    "speedValue": "{value}×",
+    "full": "See full answer",
+    "close": "Close",
+    "report": "Review and send in the chat",
+    "choicesLabel": "Answer by tapping",
+    "phrases": {
+      "speakNow": "Go ahead and speak.",
+      "listening": "I'm listening."
+    },
+    "submit": {
+      "confirm": "Send the report now?",
+      "send": "Send",
+      "notYet": "Not yet",
+      "sending": "Sending…",
+      "sent": "Report sent. This is a demo: nothing has reached a real agency.",
+      "failed": "The report could not be sent. Tap Send to try again.",
+      "reportId": "Report number",
+      "caseId": "Case number",
+      "copy": "Copy",
+      "copyReportId": "Copy report number {id}",
+      "copyCaseId": "Copy case number {id}",
+      "copied": "Copied",
+      "view": "See the report details",
+      "kept": "Not sent. The draft is in the chat; review it and send it from there."
+    },
+    "errors": {
+      "permission": "The microphone isn't allowed yet. Allow it in the bar at the top of the page.",
+      "permissionHelp": "On iPhone (Safari), tap aA in the address bar, choose Website Settings and set Microphone to Allow. In Chrome, tap the site settings icon (a lock or sliders) at the left of the address bar and allow the microphone. Then tap Try again.",
+      "offline": "No internet connection. Check your connection and try again.",
+      "rate_limited": "Too many requests. Wait a moment and try again.",
+      "unavailable": "Voice isn't working right now. Read the answer on screen, or continue in the chat.",
+      "retry": "Try again",
+      "toChat": "Go to the chat",
+      "permissionPicture": "The address bar at the top of the page, with the lock and microphone icons to tap, then Allow",
+      "permissionAllow": "Allow"
+    },
+    "typeInstead": "Type instead",
+    "mute": "Mute mic",
+    "unmute": "Unmute mic",
+    "note": "Voice is not recorded. It is turned into text and deleted right away.",
+    "end": "End"
+  }
+}

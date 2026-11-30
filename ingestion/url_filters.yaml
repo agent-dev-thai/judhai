@@ -1,0 +1,85 @@
+# Cheap gates applied before a URL is fetched and before a page reaches the model.
+# See docs/spec/06-index-and-trust.md § Crawler and § Page classifier.
+#
+# skip_patterns are regular expressions (case-insensitive) matched against the decoded
+# "path?query" of a URL, never against the host. The key is the reason shown in reports.
+# Written from general knowledge of Thai government sites on 2026-11-24; tune after looking
+# at the first crawl report.
+
+# Only HTML and PDF are indexed. Anything with one of these extensions is not fetched.
+skip_extensions:
+  [jpg, jpeg, png, gif, webp, svg, bmp, ico, tif, tiff, heic,
+   mp3, mp4, m4a, m4v, avi, mov, wmv, flv, wav, ogg, webm,
+   zip, rar, 7z, gz, tar, tgz, exe, msi, apk, dmg, iso,
+   doc, docx, xls, xlsx, xlsm, ppt, pptx, pps, ppsx, odt, ods, odp, csv, rtf, txt, md,
+   css, js, mjs, map, json, xml, rss, atom, woff, woff2, ttf, eot, otf, ics, kml, kmz]
+
+# Query parameters removed when a URL is canonicalised. A trailing * matches a prefix.
+drop_query_params:
+  [utm_*, fbclid, gclid, gad_source, mc_cid, mc_eid, phpsessid, jsessionid, sid, sessionid, _ga, _gl, share, print]
+
+skip_patterns:
+  login:
+    - '(^|[/_.\-=])(log[-_]?in|log[-_]?out|sign[-_]?in|sign[-_]?up|signout|register|registration|forgot|reset[-_]?password)([/_.\-?=&]|$)'
+    - '(^|/)(wp-admin|wp-login|administrator|admin|backend|backoffice|dashboard|member|members|my-?account|user|users|auth|oauth|sso|cas|intranet|webmail|e-?office)([/.?]|$)'
+    - 'เข้าสู่ระบบ|ลงชื่อเข้าใช้|สมัครสมาชิก'
+  search:
+    - '(^|/)(search|find|results?)([/.?]|$)'
+    - '[?&](s|q|query|keyword|keywords|search|searchword)='
+    - 'ค้นหา'
+  calendar:
+    - '(^|[/_\-])(calendar|calendars|event|events|agenda|schedule)([/_.\-?]|$)'
+    - '[?&](month|year|date|day|start|end)=\d'
+    - 'ปฏิทิน'
+  gallery:
+    - '(^|[/_\-])(gallery|galleries|album|albums|photo|photos|picture|pictures|image|images|video|videos|vdo|clip|multimedia|media-gallery|slideshow|banner|banners)([/_.\-?]|$)'
+    - 'ภาพกิจกรรม|คลังภาพ|อัลบั้ม|วีดิทัศน์|วิดีโอ'
+  procurement:
+    - '(^|[/_\-])(procure|procurement|purchase|purchasing|bidding|e-?bidding|bid|bids|tender|tenders|auction|e-?auction|egp|e-gp|pricing|median-?price|tor)([/_.\-?]|$)'
+    - 'จัดซื้อจัดจ้าง|จัดซื้อ|จัดจ้าง|ประกวดราคา|สอบราคา|ราคากลาง|ประกาศผู้ชนะ|ผู้ชนะการเสนอราคา|แผนการจัดซื้อ|ขายทอดตลาด'
+  news_archive:
+    - '(^|[/_\-])(news|newses|press|press-?release|pressrelease|pr-?news|newsletter|blog|activity|activities|archive|archives|feed|rss)([/_.\-?]|$)'
+    - '(^|/)(tag|tags|category|categories|author)/'
+    - '(^|/)(19|20|25)\d\d/(0?[1-9]|1[0-2])/?$'
+    - '[?&](page|paged|start|offset|limit|pageno|pagenum|per_page)=\d'
+    - 'ข่าวประชาสัมพันธ์|ข่าวกิจกรรม|ข่าวสาร|ข่าวประกาศ|ข่าวผู้บริหาร|ภารกิจผู้บริหาร|จดหมายข่าว|กิจกรรม'
+  jobs:
+    - '(^|[/_\-])(job|jobs|career|careers|recruit|recruitment|vacancy|vacancies|hiring)([/_.\-?]|$)'
+    - 'รับสมัครงาน|รับสมัครสอบ|รับสมัครบุคคล|สมัครงาน|สรรหา|ประกาศรายชื่อ|ผลการสอบ|ผลสอบ'
+    # Name lists published as files (rd.go.th, 2026-11-27: 64 of these were each classified as a
+    # personal-data list): listname*, emp_listname*, and the tax auditor exam results ta<N>get<date>.pdf.
+    - '(^|[/_\-])(emp_)?list_?names?[_\-]?\d'
+    - '/taxaudit/tb/ta\d+get\d+\.pdf$'
+  language_variant:
+    # The European Commission publishes each page in 24 languages (applying-schengen-visa_fr, _de, ...).
+    # Only the English one is read; the answer is written in Thai or English anyway.
+    - '^/policies/.*_(bg|cs|da|de|el|es|et|fi|fr|ga|hr|hu|it|lt|lv|mt|nl|pl|pt|ro|sk|sl|sv)$'
+  utility:
+    - '(^|[/_\-])(print|printpdf|download\.php|export|share|sitemap|site-map|cart|checkout|comment|comments|reply|trackback|wp-json|xmlrpc|cgi-bin|api)([/_.\-?]|$)'
+    - '^/cdn-cgi/'
+    - '[?&](replytocom|format|output|download)='
+
+# --- cheap rules on the fetched page ---
+
+# Extracted main text shorter than this is navigation or an empty shell, not content.
+min_text_chars: 200
+
+# A page that contains at least spam_min_hits DIFFERENT keywords below is dropped without a
+# model call. One hit is not enough: official pages about gambling law mention these words.
+spam_min_hits: 3
+spam_keywords:
+  [สล็อต, สล๊อต, บาคาร่า, คาสิโน, แทงบอล, เว็บพนัน, พนันออนไลน์, หวยออนไลน์, เครดิตฟรี, ฝากถอน, ฝาก-ถอน,
+   เว็บตรง, แตกง่าย, ยูฟ่าเบท, เกมยิงปลา, ไฮโล, pg slot, pgslot, slot online, slotxo, joker123, ufabet,
+   baccarat, casino online, sbobet, betflik, free spins, togel, judi, viagra, cialis, porn, escort]
+
+# Hosts that are never an agency's own website. Links to them are not queued for T2
+# verification (saves model calls). Matches the host itself and its subdomains.
+never_candidate_hosts:
+  [facebook.com, fb.com, fb.me, messenger.com, m.me, instagram.com, twitter.com, x.com, t.co,
+   youtube.com, youtu.be, tiktok.com, line.me, lin.ee, linkedin.com, pinterest.com, telegram.org, t.me,
+   whatsapp.com, wa.me, threads.net, threads.com,
+   google.com, google.co.th, goo.gl, g.co, gstatic.com, googleapis.com, googleusercontent.com, forms.gle,
+   apple.com, microsoft.com, office.com, live.com, sharepoint.com, adobe.com, zoom.us,
+   bit.ly, tinyurl.com, cutt.ly, shorturl.at, linktr.ee, qrco.de, share.google, g.page, maps.app.goo.gl,
+   wordpress.org, wordpress.com, wix.com, blogspot.com, github.com, w3.org, jquery.com, cloudflare.com,
+   wikipedia.org, creativecommons.org, mozilla.org, addthis.com, sharethis.com]

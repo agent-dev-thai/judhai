@@ -1,0 +1,62 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:server": "vitest run --project server",
+    "test:e2e": "vitest run --project e2e",
+    "line:validate": "LINE_VALIDATE_LIVE=on vitest run --project unit src/server/line/validate.live.test.ts",
+    "line:rich-menu": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/line-rich-menu.ts",
+    "voice:phrases": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-voice-phrases.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "4.0.111",
+    "@ai-sdk/react": "4.0.170",
+    "@base-ui/react": "1.9.0",
+    "@shadcn/react": "0.3.1",
+    "ai": "7.0.166",
+    "class-variance-authority": "0.7.1",
+    "cmdk": "1.1.1",
+    "cn": "0.5.2",
+    "leaflet": "1.9.4",
+    "lucide-react": "1.71.0",
+    "next": "16.4.6",
+    "next-intl": "4.14.9",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "10.1.0",
+    "shadcn": "4.23.0",
+    "tw-animate-css": "1.4.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.9",
+    "@types/leaflet": "1.9.22",
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "jsdom": "31.0.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.0"
+  },
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": "24.x"
+  }
+}

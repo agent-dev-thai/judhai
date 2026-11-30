@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Light only: the landing art and design kit have no dark version, so the system setting is ignored.
+   The dark tokens below stay inert until something sets data-theme="dark" on <html>. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-agency-bma: var(--agency-bma);
+  --color-agency-mea: var(--agency-mea);
+  --color-agency-mwa: var(--agency-mwa);
+  --color-agency-doh: var(--agency-doh);
+  --color-agency-police: var(--agency-police);
+  --color-agency-other: var(--agency-other);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Colours come from docs/reference/ci/tokens.json, mapped onto shadcn's
+ * variables as in docs/spec/07-frontend-reference.md § Theme. Radius, spacing,
+ * shadows and the type scale stay at shadcn defaults. The chart and sidebar
+ * variables are shadcn's own and are not used by this app.
+ */
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --foreground: #0f1b2d;
+  --card: #ffffff;
+  --card-foreground: #0f1b2d;
+  --popover: #ffffff;
+  --popover-foreground: #0f1b2d;
+  --primary: #0b6b4b;
+  /* Darker on hover, so white text keeps 4.5:1 (the 80% fill it replaces gave 3.7:1). */
+  --primary-hover: #08503a;
+  --primary-foreground: #ffffff;
+  --secondary: #f0f2f4;
+  --secondary-foreground: #0f1b2d;
+  --muted: #f0f2f4;
+  --muted-foreground: #5b6573;
+  --accent: #e8f3ee;
+  --accent-foreground: #0b6b4b;
+  --destructive: #c8372d;
+  /* Decorative edges stay faint; a field's edge must reach 3:1 on card and page. */
+  --border: #3c3c4324;
+  --input: #3c3c4399;
+  --ring: #0b6b4b;
+  /* Meaning colours, used only on Badge and Alert. */
+  --warning: #946000;
+  --warning-soft: #fbf1dc;
+  --info: #1f6fb2;
+  --info-soft: #e7f0f9;
+  --destructive-soft: #fbe9e7;
+  /* One dot colour per agency tag. */
+  --agency-bma: #0b6b4b;
+  --agency-mea: #946000;
+  --agency-mwa: #1f6fb2;
+  --agency-doh: #48546a;
+  --agency-police: #3f4bb8;
+  --agency-other: #6e6e73;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a0f16;
+  --foreground: #eef2f6;
+  --card: #131b26;
+  --card-foreground: #eef2f6;
+  --popover: #131b26;
+  --popover-foreground: #eef2f6;
+  --primary: #34c38f;
+  --primary-hover: #4fcd9e;
+  --primary-foreground: #04140e;
+  --secondary: #1d2733;
+  --secondary-foreground: #eef2f6;
+  --muted: #1d2733;
+  --muted-foreground: #a3adba;
+  --accent: #0f3426;
+  --accent-foreground: #34c38f;
+  --destructive: #ff6b5e;
+  --border: #54545899;
+  --input: #727276;
+  --ring: #34c38f;
+  --warning: #e9b64c;
+  --warning-soft: #33270d;
+  --info: #5aa9f0;
+  --info-soft: #10263a;
+  --destructive-soft: #3a1412;
+  --agency-bma: #34c38f;
+  --agency-mea: #e9b64c;
+  --agency-mwa: #5aa9f0;
+  --agency-doh: #9aa5b8;
+  --agency-police: #8f98ff;
+  --agency-other: #a1a1a6;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Thai tone marks and vowels sit above and below the line. */
+    line-height: 1.6;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* Sao Chingcha is the display face: greeting, page titles, the product name. Body text stays Sarabun. */
+  h1,
+  h2,
+  .font-heading {
+    font-family: var(--font-heading), var(--font-sans), sans-serif;
+  }
+}
+
+/* Text size step (the Aa button, set by components/site/text-size.tsx). Large mode scales TEXT only (rem font sizes follow the
+   root); spacing, radii and icon sizes stay fixed. Layout utilities use --spacing / --radius (divided by 1.25 here) or px,
+   so only font sizes grow. Browser zoom still scales everything. */
+html[data-text-size="large"] {
+  font-size: 123.5%;
+  --spacing: 0.2rem;
+  --radius: 0.5rem;
+}

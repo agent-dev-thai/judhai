@@ -1,0 +1,41 @@
+[project]
+name = "bkk-all-in-one"
+version = "0.1.0"
+description = "Indexing tools for BKK AIO: domain registry, crawler, embeddings (the app itself is apps/web)"
+requires-python = ">=3.12,<3.13"
+dependencies = ["bkk-core", "bkk-ingest"]
+
+[tool.uv]
+package = false
+# Only resolve releases that are at least 14 days old (see docs/spec/README.md).
+exclude-newer = "2026-11-10T00:00:00Z"
+
+[tool.uv.workspace]
+members = ["packages/core", "ingestion"]
+
+[tool.uv.sources]
+bkk-core = { workspace = true }
+bkk-ingest = { workspace = true }
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "respx", "ruff", "mypy", "types-pyyaml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["packages/core/tests", "ingestion/tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/*" = ["E501", "E731"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true

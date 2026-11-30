@@ -1,0 +1,38 @@
+# `make db` starts only Postgres, which is all local development needs.
+# `make up` also builds and starts the web app in a container.
+name: bkk-all-in-one
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: bkk
+      POSTGRES_PASSWORD: bkk          # local development only
+      POSTGRES_DB: bkk
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bkk -d bkk"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    profiles: ["full"]
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.web
+    ports:
+      - "3000:3000"
+    env_file: ../.env
+    environment:
+      DATABASE_URL: postgresql://bkk:bkk@db:5432/bkk
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

@@ -1,0 +1,126 @@
+{
+  "format": "pcm_s16le",
+  "sample_rate": 24000,
+  "phrases": [
+    {
+      "name": "start",
+      "key": null,
+      "text": null,
+      "provider": "synth",
+      "voice": null,
+      "model": null,
+      "speed": null,
+      "bytes": 21600
+    },
+    {
+      "name": "wait",
+      "key": null,
+      "text": null,
+      "provider": "synth",
+      "voice": null,
+      "model": null,
+      "speed": null,
+      "bytes": 62400
+    },
+    {
+      "name": "speak_now",
+      "key": "phrases.speakNow",
+      "text": "พูดได้เลยค่ะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 58670
+    },
+    {
+      "name": "listening",
+      "key": "phrases.listening",
+      "text": "กำลังฟังค่ะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 62036
+    },
+    {
+      "name": "no_speech",
+      "key": "status.noSpeech",
+      "text": "ไม่ได้ยินเสียงค่ะ ลองแตะแล้วพูดใหม่นะคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 161266
+    },
+    {
+      "name": "permission",
+      "key": "errors.permission",
+      "text": "ยังไม่ได้อนุญาตให้ใช้ไมค์ค่ะ กดอนุญาตที่แถบด้านบนของหน้าเว็บนะคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 257144
+    },
+    {
+      "name": "offline",
+      "key": "errors.offline",
+      "text": "ไม่มีอินเทอร์เน็ตค่ะ ตรวจสอบการเชื่อมต่อแล้วลองใหม่นะคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 196084
+    },
+    {
+      "name": "rate_limited",
+      "key": "errors.rate_limited",
+      "text": "ใช้งานบ่อยเกินไปค่ะ รอสักครู่แล้วลองใหม่นะคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 192204
+    },
+    {
+      "name": "unavailable",
+      "key": "errors.unavailable",
+      "text": "ตอนนี้ระบบเสียงใช้ไม่ได้ค่ะ อ่านคำตอบบนหน้าจอ หรือถามต่อในหน้าแชตนะคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 310550
+    },
+    {
+      "name": "report_confirm",
+      "key": "submit.confirm",
+      "text": "ส่งเรื่องเลยไหมคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 66750
+    },
+    {
+      "name": "report_sent",
+      "key": "submit.sent",
+      "text": "ส่งเรื่องแล้วค่ะ ระบบนี้เป็นการสาธิต ยังไม่ได้ส่งถึงหน่วยงานจริงนะคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 274244
+    },
+    {
+      "name": "report_failed",
+      "key": "submit.failed",
+      "text": "ส่งเรื่องไม่สำเร็จค่ะ ลองแตะ ส่ง อีกครั้งนะคะ",
+      "provider": "paxa",
+      "voice": "baitoey",
+      "model": "paxa-tts-flash-v2",
+      "speed": 1,
+      "bytes": 183740
+    }
+  ]
+}

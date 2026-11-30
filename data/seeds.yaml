@@ -1,0 +1,235 @@
+# Starting points for domain discovery. See docs/spec/06-index-and-trust.md.
+#
+# Every host here ends in .go.th, so it is trusted by rule (tier T1) IF it resolves.
+# The list was written from memory on 2026-11-24 and has not been fetched yet:
+# `bkk-ingest verify-domains` drops any seed that does not answer, and takes each
+# agency's name from its own site. Do not add agency names here.
+#
+# crawl_tier: A = Bangkok (deep), B = national services, C = long tail.
+# Optional per seed: entry_urls (public pages on the same host, for a home page that cannot be crawled)
+# and max_pages (overrides the tier's per-domain cap).
+
+seeds:
+  # --- Tier A: Bangkok ---
+  - { url: "https://www.bangkok.go.th/", crawl_tier: A, scope: bangkok }
+  # BMA's portal hosts every district office and department as a path (/bangna, ...). Its home page
+  # redirects to a staff login, so the crawl enters through a public sub-site; the other sub-sites are
+  # reached from links on bangkok.go.th pages. One host, many agencies: it gets a larger page cap.
+  - url: "https://webportal.bangkok.go.th/"
+    crawl_tier: A
+    scope: bangkok
+    # /bangna fetched 2026-11-24: "สำนักงานเขตบางนา". The other entries are district offices whose front page
+    # is only a script redirect to a cover page; ".../index?cover=1" is that cover page's "เข้าสู่เว็บไซต์"
+    # link (/bangkhae/index?cover=1 fetched 2026-11-27: "สำนักงานเขตบางแค", 112 links into its own section).
+    entry_urls: [
+      "https://webportal.bangkok.go.th/bangna",
+      "https://webportal.bangkok.go.th/bangkhae/index?cover=1",
+      "https://webportal.bangkok.go.th/bangkhen/index?cover=1",
+      "https://webportal.bangkok.go.th/bangkoknoi/index?cover=1",
+      "https://webportal.bangkok.go.th/bangsue/index?cover=1",
+      "https://webportal.bangkok.go.th/khlongsarn/index?cover=1",
+      "https://webportal.bangkok.go.th/latphrao/index?cover=1",
+      "https://webportal.bangkok.go.th/phrakhanong/index?cover=1",
+      "https://webportal.bangkok.go.th/ratburana/index?cover=1",
+      "https://webportal.bangkok.go.th/suanluang/index?cover=1",
+      "https://webportal.bangkok.go.th/thonburi/index?cover=1",
+      "https://webportal.bangkok.go.th/yannawa/index?cover=1",
+    ]
+    # Districts with little or nothing indexed on 2026-11-27 go to the front of the queue.
+    # /public/ is the portal's document store: its citizen manuals were the best source on the portal
+    # (821 of 2,169 fetched indexed, 2026-11-27), so its service-looking files come before other offices'.
+    boost_paths: ["/public/", "/bangkhae/", "/bangkhen/", "/bangkoknoi/", "/bangsue/", "/khlongsarn/", "/latphrao/", "/phrakhanong/", "/ratburana/", "/suanluang/", "/thonburi/", "/yannawa/", "/donmueang/", "/pathumwan/"]
+    max_pages: 20000
+
+  # --- Tier B: central portals ---
+  - { url: "https://info.go.th/", crawl_tier: B, scope: national }        # citizen manuals (DGA + OPDC)
+  - { url: "https://www.thaigov.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.opdc.go.th/", crawl_tier: B, scope: national }
+
+  # --- Tier B: departments with high-volume citizen services ---
+  - { url: "https://www.dopa.go.th/", crawl_tier: B, scope: national }
+  # Registration (ID cards, house registration) and land offices: the pages people ask about most. The
+  # first 500 pages went mostly to news, so these two get a larger cap; the queue serves service pages first.
+  # bora.dopa.go.th: on 2026-11-27, after about a dozen file downloads at one request every 2 s, the site
+  # answered every URL with the same near-empty page for the rest of the run. So it is asked slowly.
+  - { url: "https://www.bora.dopa.go.th/", crawl_tier: B, scope: national, max_pages: 1100, min_delay_s: 8 }
+  # dlt.go.th sends every URL the same empty shell and fills it in with scripts, so it is read in a
+  # headless browser (render.py). Checked 2026-11-27: www.dlt.go.th has no robots.txt (404) and the host
+  # its pages load data from, dltweb-main-api.dlt.go.th, allows everything ("Disallow:" with no path).
+  - { url: "https://www.dlt.go.th/", crawl_tier: B, scope: national, render: true, min_delay_s: 4 }
+  # rd.go.th: 140 of 413 service-looking pages indexed (2026-11-27), the best yield of the large sites.
+  - { url: "https://www.rd.go.th/", crawl_tier: B, scope: national, max_pages: 1000 }
+  - { url: "https://www.sso.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.dol.go.th/", crawl_tier: B, scope: national, max_pages: 1100 }
+  # Passports, visas and legalisation. The first crawl found only ~110 pages from the home page; these are the
+  # section pages its menu links to (read 2026-11-27).
+  - url: "https://consular.mfa.go.th/"
+    crawl_tier: B
+    scope: national
+    boost_paths: ["/th/page/cate-5383", "/th/page/cate-7394", "/th/page/cate-7395", "/th/publicservice"]
+    entry_urls:
+      - "https://consular.mfa.go.th/th/page/cate-5383-%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87?menu=5d68c88b15e39c160c00817f"
+      - "https://consular.mfa.go.th/th/page/legalization?menu=5d68c88b15e39c160c008184"
+      - "https://consular.mfa.go.th/th/page/%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%A5%E0%B8%87%E0%B8%95%E0%B8%A3%E0%B8%B2-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%94%E0%B9%89%E0%B8%B2%E0%B8%A7?menu=5ddcb3cdfdf21041a1150b88"
+      - "https://consular.mfa.go.th/th/publicservice-category/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99"
+      - "https://consular.mfa.go.th/th/page/%E0%B8%AB%E0%B8%99%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B7%E0%B8%AD%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87?menu=5d68c88b15e39c160c0081a4"
+      - "https://consular.mfa.go.th/th/page/%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%A3%E0%B8%AD%E0%B8%87%E0%B8%99%E0%B8%B4%E0%B8%95%E0%B8%B4%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B9%8C%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3?menu=5d68c88b15e39c160c0081a7"
+      - "https://consular.mfa.go.th/th/page/%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%A5%E0%B8%87%E0%B8%95%E0%B8%A3%E0%B8%B2-%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%94%E0%B9%89%E0%B8%B2%E0%B8%A7-2?menu=5ddcc31581ed933b442cb6f2"
+      - "https://consular.mfa.go.th/th/page/cate-7394-types-of-visa?menu=5d68c88b15e39c160c0081e3"
+      - "https://consular.mfa.go.th/th/page/cate-7395-visa-requirements?menu=5d68c88b15e39c160c0081e6"
+      - "https://consular.mfa.go.th/th/page/smart-visa"
+      - "https://consular.mfa.go.th/th/publicservice/voa"
+  - { url: "https://www.immigration.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.dbd.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.doe.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.nhso.go.th/", crawl_tier: B, scope: national, max_pages: 600 }
+  - { url: "https://www.doh.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.drr.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.royalthaipolice.go.th/", crawl_tier: B, scope: national }
+
+  # --- Tier B: ministries ---
+  - { url: "https://www.moi.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mof.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.moph.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mol.go.th/", crawl_tier: B, scope: national }
+  # Disability cards and benefits: 7 chunks in the whole index on 2026-11-27. Found by the crawl as a
+  # long-tail site (30 pages); it gets room for its service pages.
+  - { url: "https://dep.go.th/", crawl_tier: C, scope: national, max_pages: 150 }
+  # Visas and entry for foreigners. Immigration sites: robots.txt Content-Signal search=yes, ai-train=no,
+  # use=reference, no ai-input signal (checked 2026-11-27): answers cite and link, nothing is trained.
+  - { url: "https://bangkok.immigration.go.th/", crawl_tier: C, scope: bangkok, max_pages: 300 }
+  # The official e-Visa site and the arrival card (TDAC) are client-rendered apps.
+  - url: "https://www.thaievisa.go.th/"   # visa pages from its sitemap.xml, 2026-11-27
+    crawl_tier: C
+    scope: national
+    max_pages: 150
+    render: true
+    min_delay_s: 4
+    entry_urls:
+      - "https://www.thaievisa.go.th/visa/tourist-visa"
+      - "https://www.thaievisa.go.th/visa/transit-visa"
+      - "https://www.thaievisa.go.th/visa/business-investor-visa"
+      - "https://www.thaievisa.go.th/visa/long-stay-visa"
+      - "https://www.thaievisa.go.th/visa/ltr-visa"
+      - "https://www.thaievisa.go.th/visa/smart-visa"
+      - "https://www.thaievisa.go.th/visa/courtesy-visa"
+      - "https://www.thaievisa.go.th/visa/diploma-official-visa"
+      - "https://www.thaievisa.go.th/visa/non-immigrant-ed"
+      - "https://www.thaievisa.go.th/visa/non-immigrant-f"
+      - "https://www.thaievisa.go.th/visa/non-immigrant-m"
+      - "https://www.thaievisa.go.th/visa/non-immigrant-o"
+      - "https://www.thaievisa.go.th/visa/non-immigrant-r"
+      - "https://www.thaievisa.go.th/visa/non-immigrant-rs"
+  - { url: "https://tdac.immigration.go.th/", crawl_tier: C, scope: national, max_pages: 40, render: true, min_delay_s: 4 }
+  # Child support grant (เงินอุดหนุนเพื่อการเลี้ยงดูเด็กแรกเกิด): 4 chunks in the index on 2026-11-27.
+  # www.dcy.go.th is a client-rendered Next.js app (empty until its scripts run), robots.txt 404.
+  # Its "/" is an intro screen whose "enter" control is a button, not a link; the real sections are named
+  # in the app's route list (/_next/static/.../_buildManifest.js, read 2026-11-27).
+  - url: "https://dcy.go.th/"
+    crawl_tier: C
+    scope: national
+    max_pages: 150
+    render: true
+    min_delay_s: 4
+    entry_urls:
+      - "https://www.dcy.go.th/public-service"
+      - "https://www.dcy.go.th/service"
+      - "https://www.dcy.go.th/e-service"
+      - "https://www.dcy.go.th/faqs"
+      - "https://www.dcy.go.th/questions"
+      - "https://www.dcy.go.th/about/contact"
+      - "https://www.dcy.go.th/sitemap"
+  - { url: "https://www.moe.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mot.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mfa.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.moc.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mdes.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.m-society.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mnre.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.moac.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.industry.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.energy.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.m-culture.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mots.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.mhesi.go.th/", crawl_tier: B, scope: national }
+  - { url: "https://www.moj.go.th/", crawl_tier: B, scope: national }
+
+  # --- Foreign governments (decision 18): visa rules for Thais travelling abroad ---
+  # A reviewed list, not suffix rules: each entry says why the host belongs to that government, and
+  # allow_paths keeps the crawl inside the visa pages. Read 2026-11-28. Not listed: the US and Japanese
+  # embassies (robots.txt answers 403), Korea's MOFA and france-visas.gouv.fr (robots.txt unreachable),
+  # and the Chinese embassy (visa pages in Chinese; applications go through a private centre).
+  - url: "https://www.gov.uk/"
+    crawl_tier: B
+    scope: national
+    source_type: foreign_gov
+    name_th: "รัฐบาลสหราชอาณาจักร (GOV.UK)"
+    name_en: "UK Government (GOV.UK)"
+    listed_because: "GOV.UK is the UK government's single website, run by the Government Digital Service."
+    allow_paths: ["/standard-visitor", "/government/publications/visitor-visa-guide-to-supporting-documents", "/eta", "/world/thailand", "/visa-fees"]
+    entry_urls:
+      - "https://www.gov.uk/standard-visitor"
+      - "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa"
+      - "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents"
+      - "https://www.gov.uk/eta"
+      - "https://www.gov.uk/world/thailand"
+    max_pages: 80
+  - url: "https://home-affairs.ec.europa.eu/"
+    crawl_tier: B
+    scope: national
+    source_type: foreign_gov
+    name_th: "คณะกรรมาธิการยุโรป (กิจการภายใน)"
+    name_en: "European Commission, Migration and Home Affairs"
+    listed_because: "europa.eu is the domain of the EU institutions; home-affairs.ec.europa.eu is the European Commission's Directorate-General for Migration and Home Affairs, which sets Schengen visa rules."
+    allow_paths: ["/policies/schengen/"]
+    entry_urls:
+      - "https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en"
+    max_pages: 80
+  - url: "https://bangkok.diplo.de/"
+    crawl_tier: B
+    scope: national
+    source_type: foreign_gov
+    name_th: "สถานเอกอัครราชทูตสหพันธ์สาธารณรัฐเยอรมนี ณ กรุงเทพฯ"
+    name_en: "Embassy of the Federal Republic of Germany, Bangkok"
+    listed_because: "diplo.de is the German Federal Foreign Office's domain for its missions; bangkok.diplo.de is its embassy in Bangkok (Schengen visas, pages in Thai)."
+    allow_paths: ["/th-th/service/visa"]
+    entry_urls:
+      - "https://bangkok.diplo.de/th-th/service/visa-einreise"
+      - "https://bangkok.diplo.de/th-th/service/visa-appointment"
+    max_pages: 80
+  - url: "https://th.diplomatie.gouv.fr/"
+    crawl_tier: B
+    scope: national
+    source_type: foreign_gov
+    name_th: "สถานเอกอัครราชทูตฝรั่งเศส ณ กรุงเทพฯ"
+    name_en: "Embassy of France in Thailand"
+    listed_because: "diplomatie.gouv.fr is the French Ministry for Europe and Foreign Affairs; th.diplomatie.gouv.fr is its embassy in Bangkok (th.ambafrance.org now redirects here), with visa pages in Thai. france-visas.gouv.fr itself answers 403 to robots.txt."
+    allow_paths: ["/th/demander-un-visa", "/th/visiter-la-france", "/th/etudier-en-france", "/th/travailler-en-france"]
+    entry_urls:
+      - "https://th.diplomatie.gouv.fr/th/demander-un-visa"
+      - "https://th.diplomatie.gouv.fr/th/visiter-la-france"
+      - "https://th.diplomatie.gouv.fr/th/etudier-en-france"
+      - "https://th.diplomatie.gouv.fr/th/travailler-en-france"
+    max_pages: 40
+  - url: "https://thailand.embassy.gov.au/"
+    crawl_tier: B
+    scope: national
+    source_type: foreign_gov
+    name_th: "สถานเอกอัครราชทูตออสเตรเลีย ณ กรุงเทพฯ"
+    name_en: "Australian Embassy, Thailand"
+    listed_because: "gov.au is reserved for Australian government bodies; thailand.embassy.gov.au is the Australian Embassy in Bangkok."
+    allow_paths: ["/bkok/Visas"]
+    entry_urls:
+      - "https://thailand.embassy.gov.au/bkok/Visas_and_Migration.html"
+    max_pages: 30
+  - url: "https://immi.homeaffairs.gov.au/"
+    crawl_tier: B
+    scope: national
+    source_type: foreign_gov
+    name_th: "กระทรวงมหาดไทยออสเตรเลีย (ตรวจคนเข้าเมือง)"
+    name_en: "Australian Department of Home Affairs (Immigration)"
+    listed_because: "gov.au is reserved for Australian government bodies; immi.homeaffairs.gov.au is the Department of Home Affairs' immigration site, linked from the Australian Embassy in Bangkok."
+    allow_paths: ["/visas/getting-a-visa/visa-listing/visitor-600"]
+    entry_urls:
+      - "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600"
+    max_pages: 40

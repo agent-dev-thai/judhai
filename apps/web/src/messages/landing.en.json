@@ -1,0 +1,366 @@
+{
+ "skip": "Skip to content",
+ "banner": {
+  "label": "Official services of Bangkok Metropolitan Administration",
+  "t1": "Thai government sites use the .go.th domain",
+  "d1": "Check the site name in the address bar before entering any information",
+  "t2": "A secure connection",
+  "d2": "We never ask for passwords or bank account numbers in chat"
+ },
+ "nav": {
+  "logo": "BKK AIO logo",
+  "lang": "Thai | EN",
+  "menu": "Menu",
+  "menuLabel": "Main menu",
+  "privacy": "Privacy",
+  "how": "How our AI works",
+  "ask": "Ask a question"
+ },
+ "hero": {
+  "h1a": "Hello",
+  "h1b": "Bangkok",
+  "sub": "Whatever the government matter, start asking here",
+  "inputLabel": "Tell us what you need",
+  "voice": "Ask by voice",
+  "send": "Send question",
+  "try": "Try asking",
+  "lineAdd": "Add as a LINE friend",
+  "prev": "Previous example",
+  "next": "Next example",
+  "chips": [
+   "Lost ID card",
+   "Elderly allowance",
+   "Air quality today",
+   "Report a street light out",
+   "Read an official letter",
+   "Move house registration"
+  ],
+  "examples": [
+   "I lost my ID card, what do I do",
+   "My mother is 72, how much is her monthly allowance",
+   "Is the air bad today, can I go outside",
+   "I got a letter from the district and cannot understand it",
+   "What do I need to move my house registration to Bangkok",
+   "I want to report a street light out near my home"
+  ]
+ },
+ "stmt": {
+  "a": "BKK AIO uses AI to find easy-to-understand answers from ",
+  "l1": "official government sources",
+  "b": " only. Free, no ads, and it ",
+  "l2": "protects your privacy",
+  "c": "."
+ },
+ "per": {
+  "h": "One question,\nanswered for everyone",
+  "p": "Pick a person to see how BKK AIO answers the question “I lost my ID card”.",
+  "tabs": [
+   {
+    "label": "Teen",
+    "title": "Short and to the point",
+    "desc": "A short summary you can read in seconds, and share with friends"
+   },
+   {
+    "label": "Working adult",
+    "title": "No time off work",
+    "desc": "Places open on days off, a document checklist, and queue booking right away"
+   },
+   {
+    "label": "Senior",
+    "title": "Large and spoken",
+    "desc": "Large text, easy buttons, answers read aloud, and sending to family for help"
+   },
+   {
+    "label": "Isan dialect",
+    "title": "Understands every dialect",
+    "desc": "Speak in any dialect. The system understands and answers in easy-to-read language"
+   }
+  ],
+  "teenQ": "lost my card, what now",
+  "teenSum": "In short",
+  "teenPoints": [
+   "· No police report needed",
+   "· Any district office, within 60 days",
+   "· Bring a driving licence or passport + 100 baht"
+  ],
+  "share": "Share with a friend",
+  "save": "Save",
+  "workQ": "Lost my card, do I need leave?",
+  "workA1": "No leave needed. ",
+  "workA2": "Mo Chit express service point",
+  "workA3": " is open Sat–Sun 10:00–18:00",
+  "workPrep": "Bring: photo ID document · 100 baht",
+  "workCta": "Book Saturday queue",
+  "oldQ": "I lost my ID card, what do I do",
+  "oldA": "No police report needed. Get a new card at any district office.",
+  "oldRead": "Read aloud",
+  "oldSend": "Send to family to check",
+  "dialTag": "Isan dialect detected",
+  "dialQ": "“My ID card is lost, what should I do”",
+  "dialU": "Understood: ID card lost, what to do",
+  "dialA": "No police report needed. Apply for a new card at any district or amphoe office within 60 days."
+ },
+ "agencies": {
+  "h": "Every agency,\nin one place",
+  "p": "No more opening many websites. BKK AIO gathers information from district offices and related government agencies in one place.",
+  "link": "See how it works",
+  "unit": "district offices",
+  "districts": [
+   "Phra Nakhon",
+   "Bang Rak",
+   "Pathum Wan",
+   "Chatuchak",
+   "Bang Kapi",
+   "Lat Phrao",
+   "Huai Khwang",
+   "Din Daeng",
+   "Bang Khen",
+   "Min Buri",
+   "Bang Khun Thian",
+   "Thon Buri",
+   "Khlong Toei",
+   "Sathon",
+   "Bang Na",
+   "Don Mueang"
+  ],
+  "list": [
+   "Department of Provincial Administration",
+   "Department of Older Persons",
+   "Revenue Department",
+   "Social Security Office",
+   "Department of Land Transport",
+   "Metropolitan Electricity Authority",
+   "Metropolitan Waterworks Authority",
+   "BMA Health Department",
+   "BMA Public Works Department"
+  ]
+ },
+ "privacy": {
+  "h": "Your information\nstays private",
+  "p": "We keep no personal data and record no voice, and the chat disappears when you close this page. Try it.",
+  "bubbles": [
+   "I lost my ID card, what now",
+   "No police report needed. Get a new one at the district office.",
+   "Where is nearest",
+   "Mo Chit express service point, 1.2 km"
+  ],
+  "wipe": "Try closing this page",
+  "wiped": "Nothing is stored",
+  "wipedD": "The chat, location and voice are all deleted",
+  "again": "Start again"
+ },
+ "sources": {
+  "h": "Clear answers\nfrom official sources",
+  "p": "Every sentence says which agency it came from, so you can always check back.",
+  "link": "See all sources",
+  "q": "I lost my ID card, what do I do",
+  "sentences": [
+   "No police report needed",
+   "Apply for a new card at any district office within 60 days",
+   "Mo Chit express service point is open Sat–Sun",
+   "Fee 100 baht"
+  ],
+  "hint": "Hover or tap a source to see which text came from where",
+  "chips": [
+   "Dept. of Provincial Administration",
+   "Bangkok Metropolitan Administration"
+  ]
+ },
+ "devices": {
+  "h": "No app to download",
+  "p": "Open it in the browser on any device. Type or speak.",
+  "tabs": [
+   "Phone",
+   "Tablet",
+   "Computer"
+  ],
+  "cta": "Start asking",
+  "hello": "Hello Bangkok",
+  "c1": "ID card",
+  "c2": "Elderly allowance"
+ },
+ "roadmap": {
+  "h": "Coming in 2027",
+  "p": "Ready-to-use answers, maps, entitlements, live data, queue booking and status tracking, all in one chat. Try tapping.",
+  "cta": "See the full roadmap",
+  "near": "Places near you",
+  "expand": "Expand map",
+  "place1": "1 · Mo Chit express service point",
+  "open": "Open",
+  "until": " · until 20:00",
+  "d1": "1.2 km",
+  "place2": "2 · Chatuchak district office",
+  "hours": "Weekdays 08:30–15:30",
+  "d2": "2.8 km",
+  "stepsT": "Steps for a new card",
+  "s1": "No police report",
+  "s1d": "Report the lost card at the registry office",
+  "s2": "Photo document",
+  "s2d": "Driving licence or passport",
+  "s3": "Fee 100 baht",
+  "s3d": "Apply within 60 days",
+  "src": "Dept. of Provincial Administration",
+  "rightsT": "Your entitlements",
+  "rightsL": "Allowance you are entitled to",
+  "unitMonth": " baht / month",
+  "ages": [
+   "Ages 60–69",
+   "Ages 70–79",
+   "Ages 80–89",
+   "Ages 90+"
+  ],
+  "dustT": "Air today · Chatuchak",
+  "dustL": "Starting to affect health",
+  "dustA": "Wear a dust mask",
+  "days": [
+   "M",
+   "T",
+   "W",
+   "Th",
+   "F",
+   "Sa",
+   "Su"
+  ],
+  "letterT": "Read my letter",
+  "letterH": "Land and building tax notice",
+  "amount": "Amount",
+  "amountV": "1,250 baht",
+  "within": "Due by",
+  "withinV": "30 Apr 2027",
+  "bookT": "Book a district queue",
+  "book": "Confirm booking",
+  "booked": "Confirmed",
+  "bookedAt": "Booking confirmed {time}",
+  "emT": "Emergency, call now",
+  "em": [
+   "Medical emergency",
+   "Crime",
+   "Mental distress"
+  ],
+  "thaid": "ThaiD",
+  "thaidLoading": "Verifying…",
+  "thaidDone": "Verified",
+  "reqT": "Allowance request",
+  "reqD": "Filed 2026-11-26",
+  "reqSteps": [
+   "Filed",
+   "Review",
+   "Approved"
+  ],
+  "reqNext": "Simulate next step",
+  "sumL": "Your summary",
+  "sumT": "Get a new ID card",
+  "goto": "Go to",
+  "goV": "Mo Chit express point",
+  "take": "Bring",
+  "takeV": "Driving licence or passport",
+  "money": "Fee",
+  "moneyV": "100 baht",
+  "floodT": "Flooding, Vibhavadi Rd outbound",
+  "floodD": "Avoid this route until 18:00",
+  "ask": "Ask anything…",
+  "attach": "Attach a document photo"
+ },
+ "coming": {
+  "items": [
+   {
+    "k": "tf",
+    "name": "Traffy Fondue",
+    "org": "NECTEC",
+    "pad": 0
+   },
+   {
+    "k": "q",
+    "name": "BMA Q",
+    "org": "Bangkok Metropolitan Administration",
+    "pad": 0
+   },
+   {
+    "k": "id",
+    "name": "ThaID",
+    "org": "Department of Provincial Administration",
+    "pad": 0
+   },
+   {
+    "k": "gdx",
+    "name": "GDX",
+    "org": "DGA",
+    "pad": 8
+   },
+   {
+    "k": "tr",
+    "name": "Tang Rat",
+    "org": "Digital Government Development Agency",
+    "pad": 0
+   },
+   {
+    "k": "tmd",
+    "name": "Thai Meteorological Dept.",
+    "org": "Thai Meteorological Department",
+    "pad": 6
+   },
+   {
+    "k": "a4t",
+    "name": "Air4Thai",
+    "org": "Pollution Control Department",
+    "pad": 0
+   },
+   {
+    "k": "fl",
+    "name": "Flood Bangkok",
+    "org": "BMA Flood Control Centre",
+    "pad": 0
+   },
+   {
+    "k": "hl",
+    "name": "Bangkok Health",
+    "org": "BMA Health Department",
+    "pad": 0
+   },
+   {
+    "k": "pay",
+    "name": "BKK Waste Pay",
+    "org": "Bangkok Metropolitan Administration",
+    "pad": 0
+   },
+   {
+    "k": "oss",
+    "name": "BMA OSS",
+    "org": "Bangkok Metropolitan Administration",
+    "pad": 9
+   },
+   {
+    "k": "gtfs",
+    "name": "Travel data",
+    "org": "Trains · buses",
+    "pad": 0
+   }
+  ]
+ },
+ "line": {
+  "title": "Chat with BKK AIO on LINE",
+  "sub": "No extra app to install. Add the friend and start typing.",
+  "items": [
+   "Government answers with sources",
+   "Report and track issues",
+   "Emergency numbers, one tap to call"
+  ],
+  "add": "Add as a LINE friend",
+  "scan": "Scan with your phone",
+  "qrAlt": "QR code to add BKK AIO as a LINE friend"
+ },
+ "footer": {
+  "nav": [
+   "How it works",
+   "Privacy",
+   "Coming soon",
+   "Sources"
+  ],
+  "by": "Run by",
+  "bma": "Bangkok Metropolitan Administration",
+  "pdpa": "Personal data protection policy",
+  "terms": "Terms of use",
+  "langs": "Thai · English",
+  "disc": "AI answers are preliminary information. Please check with the agency before acting."
+ }
+}

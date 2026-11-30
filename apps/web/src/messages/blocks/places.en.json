@@ -1,0 +1,111 @@
+{
+  "mock": "Figures in this example are sample data",
+  "sourceLabel": "Source:",
+  "location": {
+    "title": "Share your location",
+    "useMyLocation": "Use my location now",
+    "typeDistrict": "Type a district",
+    "districtLabel": "District or area you are in",
+    "districtPlaceholder": "e.g. Chatuchak",
+    "send": "Send",
+    "oneTime": "Used once, not stored",
+    "locating": "Finding your location…",
+    "sent": "Location sent",
+    "outside": "You seem to be outside Bangkok. Type a district or province instead.",
+    "denied": "That's fine. Your location isn't used. You can type a district instead.",
+    "unsupported": "This device can't share its location. You can type a district instead.",
+    "error": "Couldn't find your location right now. Try again, or type a district instead."
+  },
+  "map": {
+    "title": "Places near you",
+    "mapLabel": "Map. Tap a number to choose a place",
+    "listLabel": "Places",
+    "pin": "Stop {n}: {name}",
+    "open": "Open",
+    "closed": "Closed",
+    "km": "{km} km",
+    "skip": "Skip the map, go to the list",
+    "hint": "Tap a place to see details",
+    "empty": "No matching places found yet"
+  },
+  "place": {
+    "km": "{km} km",
+    "open": "Open",
+    "closed": "Closed",
+    "minutes": "{min} min",
+    "navigate": "Navigate",
+    "call": "Call",
+    "book": "Book a slot",
+    "bookAsk": "I'd like to book a queue slot at {name}",
+    "opensInNewTab": "(opens in a new tab)"
+  },
+  "queue": {
+    "title": "Queue now at {office}",
+    "waiting": "Waiting",
+    "waitAbout": "About {min} min wait",
+    "meta": "{office} · updated {min} min ago"
+  },
+  "weather": {
+    "title": "Weather in {area}",
+    "degrees": "degrees Celsius",
+    "rain": "Chance of rain",
+    "bestWindow": "Best time"
+  },
+  "air": {
+    "title": "Air quality PM2.5",
+    "unit": "µg/m³",
+    "week": "Daily PM2.5",
+    "dayValue": "{day}: {value} µg/m³ {level}",
+    "level": {
+      "veryGood": "Very good",
+      "good": "Good",
+      "moderate": "Moderate",
+      "sensitive": "Starting to affect health",
+      "unhealthy": "Affects health"
+    }
+  },
+  "alert": {
+    "label": "City alert",
+    "updated": "updated {time}"
+  },
+  "tracker": {
+    "done": "done",
+    "current": "current step",
+    "todo": "not yet"
+  },
+  "transit": {
+    "to": "To {destination}",
+    "minutes": "{min} min",
+    "mode": {
+      "walk": "Walk",
+      "bts": "BTS",
+      "mrt": "MRT",
+      "bus": "Bus",
+      "boat": "Boat"
+    },
+    "railTotal": "Rail {min} min",
+    "busTotal": "Bus {min} min",
+    "totalOnly": "Total {min} min",
+    "howToGo": "How do I get there?",
+    "walkTo": "To {name} · about {km} km in a straight line",
+    "toStop": "To a main road or a bus stop near you",
+    "ride": "Bus about {min} min",
+    "rideDetail": "To {name} · taxi about {taxi} min · about {km} km in a straight line",
+    "estimateNote": "Rough time from the straight-line distance, without waiting or traffic. Not a real route: use “Navigate” for one.",
+    "walkLeg": "Walk {min} min"
+  },
+  "mapScreen": {
+    "title": "Map",
+    "viewMap": "View map",
+    "back": "Back",
+    "textSize": "Text size",
+    "more": "More options",
+    "skip": "Skip the map, go to the list",
+    "mapLabel": "Map. Use arrow keys to move, plus and minus to zoom",
+    "locateUnavailable": "Could not find your location",
+    "locate": "My location",
+    "tabs": "Places",
+    "share": "Share",
+    "prepare": "Get ready before you go"
+  }
+}

@@ -1,0 +1,11 @@
+# Settings only; apps/web is a standalone project, not a multi-package workspace.
+# Refuse any version published less than 14 days ago (value is in minutes).
+minimumReleaseAge: 20160
+# Write exact versions to package.json (no ^ or ~).
+saveExact: true
+ignoredBuiltDependencies:
+  - sharp
+  - unrs-resolver
+  # Both ship prebuilt binaries as optional dependencies; no install script needed.
+  - "@parcel/watcher"
+  - "@swc/core"
