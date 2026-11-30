@@ -17,6 +17,7 @@ process.env.EMBEDDING_DIM = "1024";
 process.env.RATE_LIMIT_PER_MIN = "1000";
 process.env.DAILY_CHAT_LIMIT = "0";
 process.env.STALE_DAYS = "30";
+process.env.PROFILE_ENC_KEY = Buffer.alloc(32, 7).toString("base64"); // fixed test key, not a secret
 process.env.SIMILARITY_THRESHOLD = "0.35";
 
 beforeAll(async () => {
@@ -33,5 +34,5 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   const { pool } = await import("@/server/db");
-  await pool().query("truncate chunks, documents, pages, domain_candidates, domains, cases, reports, feedback, meta, usage_daily, line_threads, line_events cascade");
+  await pool().query("truncate chunks, documents, pages, domain_candidates, domains, cases, reports, feedback, meta, usage_daily, line_threads, line_events, profiles cascade");
 });
