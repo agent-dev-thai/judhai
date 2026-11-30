@@ -147,7 +147,7 @@ const BAND_NOTE: Record<AgeBand, string> = {
   "20_39": "The reader said they are aged 20 to 39.",
   "40_59": "The reader said they are aged 40 to 59.",
   "60_plus":
-    "The reader said they are aged 60 or over. Use everyday words and keep each step short. When there is a phone number or a place to go in person, give it before an online channel. If the sources mention a benefit, fee waiver or priority service for older people that applies to the question, point it out with its [n].",
+    "The reader said they are aged 60 or over. Use everyday words and keep each step short. The first time you use an official term, an abbreviation such as an agency's initials, or a technology word such as an app, e-Service, ThaiD or a QR code, add a few plain words saying what it is. When you list steps, number them and keep to one action per step. When there is a phone number or a place to go in person, give it before an online channel. If the sources mention a benefit, fee waiver or priority service for older people that applies to the question, point it out with its [n].",
 };
 
 /**

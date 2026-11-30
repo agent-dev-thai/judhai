@@ -148,6 +148,12 @@ describe("readerNote", () => {
     expect(readerNote("under_20")).toContain("under 20");
     expect(new Set(AGE_BANDS.map(readerNote)).size).toBe(AGE_BANDS.length);
   });
+
+  it("asks for jargon to be explained and steps numbered for a reader aged 60 or over", () => {
+    const note = readerNote("60_plus");
+    expect(note).toContain("an abbreviation such as an agency's initials, or a technology word");
+    expect(note).toContain("number them and keep to one action per step");
+  });
 });
 
 describe("the chat request", () => {
