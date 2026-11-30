@@ -674,7 +674,7 @@ function icsFor(dateIso: string, label: string): string | null {
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//BKK AIO//TH",
+    "PRODID:-//จัดให้//TH",
     "BEGIN:VEVENT",
     `UID:${start}-${Math.abs([...label].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}@bkk-aio`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")}`,

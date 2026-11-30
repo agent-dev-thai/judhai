@@ -1,4 +1,4 @@
-# Deploying BKK AIO
+# Deploying จัดให้
 
 The app is one Next.js project (`apps/web`) plus a Postgres database with pgvector. Indexing does not run on the host: it runs on a developer machine and the result is copied up.
 

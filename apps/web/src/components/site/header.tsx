@@ -31,7 +31,7 @@ export function Header() {
                 aria-label={`${t("common.productName")} – ${t("header.home")}`}
                 className="font-heading max-lg:in-[body:has([data-chat-title])]:hidden absolute top-3.5 right-30 left-20 flex h-12 items-center justify-center gap-2.5 truncate rounded-md text-[1.0625rem] font-bold outline-none focus-visible:ring-3 focus-visible:ring-ring lg:static lg:-order-1 lg:h-11 lg:justify-start lg:text-[1.3125rem]"
               >
-                <BrandMark className="size-[34px] shrink-0 max-lg:hidden" />
+                <BrandMark className="h-[34px] w-auto shrink-0 max-lg:hidden" />
                 {t("common.productName")}
               </Link>
             </div>

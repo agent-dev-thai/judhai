@@ -1,7 +1,7 @@
 [project]
 name = "bkk-all-in-one"
 version = "0.1.0"
-description = "Indexing tools for BKK AIO: domain registry, crawler, embeddings (the app itself is apps/web)"
+description = "Indexing tools for จัดให้: domain registry, crawler, embeddings (the app itself is apps/web)"
 requires-python = ">=3.12,<3.13"
 dependencies = ["bkk-core", "bkk-ingest"]
 

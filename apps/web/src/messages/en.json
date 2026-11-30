@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "BKK AIO",
+    "title": "จัดให้",
     "description": "Ask about Thai government services with answers from official websites and their sources, or clearly labelled general guidance, and report problems in Bangkok, in one box. A demo project."
   },
   "common": {
-    "productName": "BKK AIO",
+    "productName": "จัดให้",
     "disclaimer": "This is a demo project. It is not an official service of any government agency.",
     "mockTag": "MOCK · sample data",
     "unverified": "Unverified",
@@ -33,7 +33,7 @@
     "textSize": "Text size",
     "more": "More options",
     "share": "Share",
-    "shareTitle": "BKK AIO",
+    "shareTitle": "จัดให้",
     "linkCopied": "Link copied",
     "line": "Use it on LINE"
   },
