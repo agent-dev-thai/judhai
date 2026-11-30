@@ -34,6 +34,13 @@ seeds:
       "https://webportal.bangkok.go.th/suanluang/index?cover=1",
       "https://webportal.bangkok.go.th/thonburi/index?cover=1",
       "https://webportal.bangkok.go.th/yannawa/index?cover=1",
+      # Demo cases (2026-11-30): school entry (ฝ่ายการศึกษา), free adult diapers, land tax on an inherited home.
+      "https://webportal.bangkok.go.th/minburi/page/sub/3119",
+      "https://webportal.bangkok.go.th/ladkrabang/page/sub/3701",
+      "https://webportal.bangkok.go.th/pathumwan/page/sub/19010",
+      "https://webportal.bangkok.go.th/wangthonglang/page/sub/9013",
+      "https://webportal.bangkok.go.th/healthcenter23/page/sub/10274/-/0/info/533477",
+      "https://webportal.bangkok.go.th/law/page/sub/24274",
     ]
     # Districts with little or nothing indexed on 2026-11-27 go to the front of the queue.
     # /public/ is the portal's document store: its citizen manuals were the best source on the portal
@@ -42,7 +49,14 @@ seeds:
     max_pages: 20000
 
   # --- Tier B: central portals ---
-  - { url: "https://info.go.th/", crawl_tier: B, scope: national }        # citizen manuals (DGA + OPDC)
+  # citizen manuals (DGA + OPDC). sso.go.th cannot be read (its robots.txt resets the connection, 2026-11-30),
+  # so the Social Security death benefit comes from the manual here.
+  - url: "https://info.go.th/"
+    crawl_tier: B
+    scope: national
+    max_pages: 40
+    entry_urls:
+      - "https://info.go.th/procedure/94e56d2e-9954-423e-ad3f-c0dd9d503591/view?lat=&lng="   # ประโยชน์ทดแทนกรณีตาย (สปส.)
   - { url: "https://www.thaigov.go.th/", crawl_tier: B, scope: national }
   - { url: "https://www.opdc.go.th/", crawl_tier: B, scope: national }
 
@@ -60,7 +74,15 @@ seeds:
   # rd.go.th: 140 of 413 service-looking pages indexed (2026-11-27), the best yield of the large sites.
   - { url: "https://www.rd.go.th/", crawl_tier: B, scope: national, max_pages: 1000 }
   - { url: "https://www.sso.go.th/", crawl_tier: B, scope: national }
-  - { url: "https://www.dol.go.th/", crawl_tier: B, scope: national, max_pages: 1100 }
+  # Inheritance transfers (demo case "father died", 2026-11-30): registering a court-appointed estate
+  # administrator and transferring land by inheritance.
+  - url: "https://www.dol.go.th/"
+    crawl_tier: B
+    scope: national
+    max_pages: 1102
+    entry_urls:
+      - "https://www.dol.go.th/media/813280203299229696/migration/2025/10/eWsbNuwRxgSD0Fp6rytGT194.pdf"
+      - "https://www.dol.go.th/media/813280203299229696/migration/2025/10/bMNcne02r6amLRTqf7oyUWiC.pdf"
   # Passports, visas and legalisation. The first crawl found only ~110 pages from the home page; these are the
   # section pages its menu links to (read 2026-11-27).
   - url: "https://consular.mfa.go.th/"
@@ -82,7 +104,16 @@ seeds:
   - { url: "https://www.immigration.go.th/", crawl_tier: B, scope: national }
   - { url: "https://www.dbd.go.th/", crawl_tier: B, scope: national }
   - { url: "https://www.doe.go.th/", crawl_tier: B, scope: national }
-  - { url: "https://www.nhso.go.th/", crawl_tier: B, scope: national, max_pages: 600 }
+  # The citizen handbook section (/th/population-th/2024-08-20-15-19-43/...: caregivers, stroke fast track,
+  # home care) was queued but never fetched once the first 600 pages were used (2026-11-30).
+  - url: "https://www.nhso.go.th/"
+    crawl_tier: B
+    scope: national
+    max_pages: 670
+    boost_paths: ["/th/population-th/2024-08-20-15-19-43/", "/th/2024-08-22-03-30-51"]
+    entry_urls:
+      - "https://www.nhso.go.th/th/population-th/2024-08-20-15-19-43/caregiver-cg"
+      - "https://www.nhso.go.th/th/population-th/2024-08-20-15-19-43/stroke-fast-track"
   - { url: "https://www.doh.go.th/", crawl_tier: B, scope: national }
   - { url: "https://www.drr.go.th/", crawl_tier: B, scope: national }
   - { url: "https://www.royalthaipolice.go.th/", crawl_tier: B, scope: national }
@@ -95,6 +126,45 @@ seeds:
   # Disability cards and benefits: 7 chunks in the whole index on 2026-11-27. Found by the crawl as a
   # long-tail site (30 pages); it gets room for its service pages.
   - { url: "https://dep.go.th/", crawl_tier: C, scope: national, max_pages: 150 }
+  # Estate administrators (demo case "father died", 2026-11-30): a public prosecutor files the petition for
+  # free. The Bangkok offices' pages and one office's document checklist. Path-limited: no home page crawl.
+  - url: "https://www3.ago.go.th/"
+    crawl_tier: C
+    scope: national
+    max_pages: 10
+    allow_paths: ["/center/lawaid/", "/center/lawaid2/", "/center/protect/", "/humanrights/trustee/"]
+    entry_urls:
+      - "https://www3.ago.go.th/center/lawaid/"
+      - "https://www3.ago.go.th/center/lawaid2/"
+      - "https://www3.ago.go.th/center/protect/"
+      - "https://www3.ago.go.th/humanrights/trustee/"
+  - url: "https://www1.ago.go.th/"
+    crawl_tier: C
+    scope: national
+    max_pages: 5
+    allow_paths: ["/region2/wp-content/uploads/"]
+    entry_urls:
+      - "https://www1.ago.go.th/region2/wp-content/uploads/2021/12/file1.pdf"
+      - "https://www1.ago.go.th/region2/wp-content/uploads/2023/02/%E0%B9%83%E0%B8%9A%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%A7%E0%B8%99.pdf"
+  # Ministry of Social Development citizen handbook FY2569: home modification for disabled people (พก.4),
+  # elderly services. dep.go.th's own home-modification pages are images only (checked 2026-11-30).
+  - url: "https://psdg.m-society.go.th/"
+    crawl_tier: C
+    scope: national
+    max_pages: 5
+    allow_paths: ["/wp-content/uploads/2025/10/"]
+    entry_urls:
+      - "https://psdg.m-society.go.th/wp-content/uploads/2025/10/%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%8A%E0%B8%99%20%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%B3%E0%B8%9B%E0%B8%B5%E0%B8%87%E0%B8%9A%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A1%E0%B8%B2%E0%B8%93%20%E0%B8%9E.%E0%B8%A8.%202569.pdf"
+  # The handbook above is one PDF for many services; the classifier read its contents page and skipped it
+  # (2026-11-30). The regulation it rests on (2566, home modification and carers' rights) and its 2nd amendment:
+  - url: "https://law.m-society.go.th/"
+    crawl_tier: C
+    scope: national
+    max_pages: 5
+    allow_paths: ["/law/view/"]
+    entry_urls:
+      - "https://law.m-society.go.th/law/view/435"
+      - "https://law.m-society.go.th/law/view/482"
   # Visas and entry for foreigners. Immigration sites: robots.txt Content-Signal search=yes, ai-train=no,
   # use=reference, no ai-input signal (checked 2026-11-27): answers cite and link, nothing is trained.
   - { url: "https://bangkok.immigration.go.th/", crawl_tier: C, scope: bangkok, max_pages: 300 }
