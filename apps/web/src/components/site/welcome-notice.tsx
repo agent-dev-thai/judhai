@@ -84,7 +84,12 @@ export function WelcomeNotice() {
     >
       <DialogContent
         showCloseButton={false}
-        initialFocus={okRef}
+        // Focus OK without scrolling: at the 150% text size the dialog scrolls, and a scrolling focus
+        // would hide the title and the first notes before anyone has read them.
+        initialFocus={() => {
+          okRef.current?.focus({ preventScroll: true });
+          return false;
+        }}
         className="gap-5 rounded-[24px] p-6 ring-foreground/8 sm:max-w-md"
       >
         <DialogHeader>
