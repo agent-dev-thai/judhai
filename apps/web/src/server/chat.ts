@@ -23,7 +23,7 @@ import {
   wantsPlace,
 } from "@/server/blocks";
 import { config } from "@/server/config";
-import { docReaderReply, imageDataUrlSchema, parseImage } from "@/server/doc-reader";
+import { docReaderReply, imageDataUrlSchema, parseImage, questionWithScene } from "@/server/doc-reader";
 import { answerCards, cardReplyIntent } from "@/server/enrich";
 import { newId } from "@/server/ids";
 import { classify, keywordIntent, type IntentResult } from "@/server/intent";
@@ -128,6 +128,26 @@ function locationReply(history: Turn[], question: string): IntentResult | null {
   };
 }
 
+/** The "ask" option of the intent menu, as the chip sends it (messages/*.json, chat.intentOptions.ask). */
+const MENU_ASK_LABELS = ["ถามเรื่องบริการ", "Ask about a service"];
+
+/**
+ * The menu's "ask" chip, picked after a message the classifier found unclear: the menu turn has no text,
+ * so the history ends with that message. The chip alone says nothing to search for, so the question is
+ * the earlier message. Null when the message is not the chip or there is no earlier message.
+ */
+function menuAskReply(history: Turn[], question: string): IntentResult | null {
+  if (!MENU_ASK_LABELS.includes(question.trim())) {
+    return null;
+  }
+  const last = history.at(-1);
+  if (last?.role !== "user" || !last.content.trim()) {
+    return null;
+  }
+  const asked = last.content.trim();
+  return { ...keywordIntent(asked), intent: "ask", confidence: 1, query_th: asked };
+}
+
 /** Longest message still read as an answer to the plan question ("บัตรทอง", "ประกันสังคม ค่ะ"). */
 const SHORT_PLAN_REPLY = 40;
 
@@ -162,7 +182,7 @@ function decidedIntent(history: Turn[], question: string, situation: string | nu
   if (situation) {
     return { ...keywordIntent(situation), intent: "plan", confidence: 1, query_th: situation };
   }
-  const shared = locationReply(history, question) ?? cardReplyIntent(history, question);
+  const shared = locationReply(history, question) ?? cardReplyIntent(history, question) ?? menuAskReply(history, question);
   if (shared) {
     return shared;
   }
@@ -183,7 +203,7 @@ export function chatStream(body: ChatRequest, abortSignal?: AbortSignal): Readab
   const rawQuestion = body.messages.at(-1)?.text.trim() ?? "";
   // Sensitive values (ID, account number, password, OTP) never reach the model, retrieval or the logs.
   const redacted = redact(rawQuestion);
-  const question = redacted.text;
+  let question = redacted.text;
   const history: Turn[] = body.messages.slice(0, -1).map((message) => ({
     role: message.role,
     content: message.role === "user" ? redact(message.text).text : message.text,
@@ -230,11 +250,16 @@ export function chatStream(body: ChatRequest, abortSignal?: AbortSignal): Readab
         if (image) {
           // A photo of a document: read it, whatever the text says. Its question shapes the answer only.
           intentName = "document";
-          await timed(timings, "vision_ms", () =>
+          const seen = await timed(timings, "vision_ms", () =>
             docReaderReply({ llm, image: parseImage(image), question, locale, abortSignal }, (chunk) => writer.write(chunk)),
           );
-          writer.write({ type: "finish" });
-          return;
+          if (!seen) {
+            writer.write({ type: "finish" });
+            return;
+          }
+          // A photo of a situation (a flooded house, a damaged road): what it shows is written above, and
+          // the question is answered below from it like any typed question.
+          question = questionWithScene(question, seen.scene, locale);
         }
         // Live weather, PM2.5 and warnings (C15–C17): fetches start now, alongside the classifier.
         const live = liveSession(question, body.context.district, locale);
@@ -408,7 +433,7 @@ export function chatStream(body: ChatRequest, abortSignal?: AbortSignal): Readab
         }
         if (intent.intent === "ask") {
           // A plan reply answered as a question (voice, demo mode) still needs its situation.
-          await runAsk(intent, situation ?? question);
+          await runAsk(intent, situation ?? menuAskReply(history, question)?.query_th ?? question);
           return;
         }
         // Not a model answer. In voice mode the reply is held back so its fixed spoken lines, built from
