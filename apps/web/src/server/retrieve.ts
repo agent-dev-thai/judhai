@@ -294,3 +294,17 @@ export async function retrieve(
   }
   return chosen;
 }
+
+/**
+ * The passage of one page that contains the most of `terms` (the page's first passage when none do), or
+ * null when the page is not an active part of the index. Used for a playbook's pinned pages. Terms are
+ * matched as plain text: the keyword index splits Thai differently ("การลดหย่อน" is one token there).
+ */
+export async function bestPassage(url: string, terms: string[]): Promise<Hit | null> {
+  const rows = await query<Row>(
+    `select ${SELECT} and d.canonical_url = $1
+     order by (select count(*) from unnest($2::text[]) as term where strpos(c.text, term) > 0) desc, c.id limit 1`,
+    [url, terms],
+  );
+  return rows[0] ? toHit(rows[0]) : null;
+}

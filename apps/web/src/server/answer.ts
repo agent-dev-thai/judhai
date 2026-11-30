@@ -161,7 +161,8 @@ const SOURCE_KIND: Record<SourceType, string> = {
   private: "private company acting for a government",
 };
 
-type PlanInput = { tasks: PlanTask[]; taskOf: number[] };
+/** `notes`: a playbook's extra writer instructions (see playbook.ts). */
+type PlanInput = { tasks: PlanTask[]; taskOf: number[]; notes?: string };
 
 function sourcesBlock(hits: Hit[], plan?: PlanInput): string {
   return hits
@@ -330,7 +331,7 @@ export async function answer(
     (locale === "en" ? EN_EXTRA : "") +
     // After EN_EXTRA, which continues the "Always" list; before the voice block, which sets the reply's shape.
     (input.ageBand ? readerNote(input.ageBand) : "") +
-    (input.plan ? PLAN_EXTRA : "") +
+    (input.plan ? PLAN_EXTRA + (input.plan.notes ?? "") : "") +
     (voice ? VOICE_EXTRA : "");
   const promptFor = (sources: Hit[]) =>
     `Question:\n<<<\n${question}\n>>>\n\n${input.plan ? `Tasks:\n${taskList(input.plan)}\n\n` : ""}Sources:\n${sources.length ? sourcesBlock(sources, input.plan) : "(no official page in the index matched this question)"}`;

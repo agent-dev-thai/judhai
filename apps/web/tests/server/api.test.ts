@@ -1246,7 +1246,8 @@ describe("plan answer", () => {
 });
 
 describe("plan flow", () => {
-  const SITUATION = "แม่ป่วยเส้นเลือดสมอง ใกล้ออกจาก รพ. ต้องดูแลที่บ้าน ต้องทำอะไรบ้าง";
+  // Not a playbook situation (playbook.ts), so the planner model is asked.
+  const SITUATION = "แม่อายุ 70 เพิ่งย้ายมาอยู่กับเราที่กรุงเทพ ต้องทำเรื่องอะไรบ้าง";
   const PLAN_INTENT = { intent: "plan", confidence: 0.9, query_th: "ดูแลผู้ป่วยติดเตียงที่บ้าน", district_mention: null, agency_hint: null, scope_hint: null, case_id_mention: null } as const;
   const TASKS = [
     { label: "สิทธิผู้ป่วยติดเตียง", query_th: "สิทธิการรักษาผู้ป่วยติดเตียง" },
@@ -1319,6 +1320,32 @@ describe("plan flow", () => {
     const lastWrite = chunks.findLastIndex((chunk) => chunk.type === "data-block" && chunk.id === "block-plan-search");
     expect(lastWrite).toBeLessThan(chunks.findIndex((chunk) => chunk.type === "text-delta"));
     expect(chunks.some((chunk) => chunk.type === "data-answer")).toBe(true);
+  });
+
+  it("a playbook situation takes its own question and tasks, with its pinned page first", async () => {
+    const PLAYBOOK_SITUATION = "แม่ป่วยเส้นเลือดสมอง ใกล้ออกจาก รพ. ต้องดูแลที่บ้าน ต้องทำอะไรบ้าง";
+    const card = "https://www.dep.go.th/th/rights-welfares-services/disabled-person-id-card";
+    await addPage("www.dep.go.th", card, "บัตรประจำตัวคนพิการ ผู้ดูแลคนพิการที่จะใช้สิทธิลดหย่อนภาษีต้องมีชื่อเป็นผู้ดูแลในบัตร");
+    const planner = vi.fn(() => Promise.resolve({ clarify: null, tasks: TASKS }));
+    planLlm(planner, { intent: "ask" });
+    const writer = vi.spyOn(llmModule.getLlm(), "text");
+    const first = await rawChunks(await post(PLAYBOOK_SITUATION));
+    expect(part<{ intent: string }>(first, "data-intent").intent).toBe("plan");
+    expect(part<{ question: string; options: string[] }>(first, "data-clarify").options).toContain("บัตรทอง");
+
+    const second = await rawChunks(
+      await thread([
+        { role: "user", text: PLAYBOOK_SITUATION },
+        { role: "assistant", text: "ขอถามก่อนวางแผน: ผู้ป่วยใช้สิทธิรักษาแบบไหน" },
+        { role: "user", text: "บัตรทอง" },
+      ]),
+    );
+    expect(planner).not.toHaveBeenCalled();
+    expect(searchWrites(second)[0].steps).toHaveLength(7);
+    // The pinned passage reaches the writer, and so do the playbook's notes.
+    const call = writer.mock.calls.at(-1)?.[0] as { instructions: string; messages: { content: string }[] };
+    expect(call.messages.at(-1)?.content).toContain("ต้องมีชื่อเป็นผู้ดูแลในบัตร");
+    expect(call.instructions).toContain("Notes for this situation");
   });
 
   it("a report after the plan question goes to the report flow", async () => {

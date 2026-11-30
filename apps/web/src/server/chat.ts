@@ -30,6 +30,7 @@ import { classify, keywordIntent, type IntentResult } from "@/server/intent";
 import { liveSession } from "@/server/live-blocks";
 import { getLlm, type Turn } from "@/server/llm";
 import { clarifyText, isPlanReply, makePlan, mergeHits, type PlanTask } from "@/server/plan";
+import { findPlaybook, pinnedHits, playbookPlan } from "@/server/playbook";
 import { pendingIntent, reportReply, statusReply, type StatusOutcome } from "@/server/report";
 import { type Hit, retrieve } from "@/server/retrieve";
 import {
@@ -249,7 +250,10 @@ export function chatStream(body: ChatRequest, abortSignal?: AbortSignal): Readab
           writer.write({ type: "finish" });
           return;
         }
-        const decided = early ?? (await timed(timings, "classify_ms", () => classify(llm, question, history)));
+        const classified = early ?? (await timed(timings, "classify_ms", () => classify(llm, question, history)));
+        // A situation a playbook knows is planned even when the classifier read it as one question.
+        const decided: IntentResult =
+          classified.intent === "ask" && findPlaybook(situation ?? question) ? { ...classified, intent: "plan" } : classified;
         // Voice mode and demo mode have no plan flow: a plan is answered as an ordinary question.
         const intent: IntentResult =
           decided.intent === "plan" && (voice || llm.name === "fake") ? { ...decided, intent: "ask" } : decided;
@@ -268,7 +272,7 @@ export function chatStream(body: ChatRequest, abortSignal?: AbortSignal): Readab
         const runAsk = async (
           askIntent: IntentResult,
           asked: string,
-          extra: { hits?: Hit[]; plan?: { tasks: PlanTask[]; taskOf: number[] } } = {},
+          extra: { hits?: Hit[]; plan?: { tasks: PlanTask[]; taskOf: number[]; notes?: string } } = {},
           onFirstChunk?: () => void,
         ) => {
           await live.before(writer);
@@ -346,7 +350,10 @@ export function chatStream(body: ChatRequest, abortSignal?: AbortSignal): Readab
         if (intent.intent === "plan") {
           const asked = situation ?? question;
           const askIntent: IntentResult = { ...intent, intent: "ask" };
-          const plan = await timed(timings, "plan_ms", () => makePlan({ llm, question: asked, history, locale }));
+          // A known situation takes its playbook's question and tasks; anything else asks the planner.
+          const playbook = findPlaybook(asked);
+          const scripted = playbook ? playbookPlan(playbook, locale, situation ? question : null, isPlanReply(history)) : null;
+          const plan = scripted ?? (await timed(timings, "plan_ms", () => makePlan({ llm, question: asked, history, locale })));
           planTasks = plan?.tasks.length ?? 0;
           // Any planning failure answers the situation as an ordinary question.
           if (!plan) {
@@ -375,16 +382,25 @@ export function chatStream(body: ChatRequest, abortSignal?: AbortSignal): Readab
             Promise.allSettled(
               plan.tasks.map((task, index) =>
                 // The situation's agency, if any, is not every task's: each task searches across agencies.
-                retrieve(llm, { ...askIntent, agency_hint: null, query_th: task.query_th }, body.context.district, timings).finally(() => {
-                  steps[index].done = true;
-                  writeSteps();
-                }),
+                Promise.all([
+                  retrieve(llm, { ...askIntent, agency_hint: null, query_th: task.query_th }, body.context.district, timings).catch(
+                    // A failed search still leaves a playbook's pinned pages; with none, the task has no hits.
+                    (error: unknown) => (scripted ? [] : Promise.reject(error)),
+                  ),
+                  scripted ? pinnedHits(scripted.tasks[index]) : Promise.resolve([]),
+                ])
+                  // Pinned pages come first, so they always reach the writer; a pinned passage found again is dropped.
+                  .then(([found, pinned]) => [...pinned, ...found.filter((hit) => !pinned.some((pin) => pin.chunkId === hit.chunkId))])
+                  .finally(() => {
+                    steps[index].done = true;
+                    writeSteps();
+                  }),
               ),
             ),
           );
           // A task whose search failed counts as one with no hits.
           const { hits, taskOf } = mergeHits(settled.map((result) => (result.status === "fulfilled" ? result.value : [])));
-          await runAsk(askIntent, asked, { hits, plan: { tasks: plan.tasks, taskOf } }, () => {
+          await runAsk(askIntent, asked, { hits, plan: { tasks: plan.tasks, taskOf, notes: scripted?.notes } }, () => {
             steps[steps.length - 1].done = true;
             writeSteps();
           });
